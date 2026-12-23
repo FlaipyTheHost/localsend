@@ -10,6 +10,7 @@ import android.database.Cursor
 import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.Environment
 import android.provider.DocumentsContract
 import android.provider.Settings
@@ -64,9 +65,60 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /// Whether the engine outlives this activity. Set right before the activity is destroyed.
+    private var handsOverEngine = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        current = this
+        super.onCreate(savedInstanceState)
+    }
+
+    /// Reattaches to the engine that [KeepAliveService] kept running, instead of starting a second one.
+    override fun provideFlutterEngine(context: Context): FlutterEngine? {
+        val engine = KeepAliveService.takeRetainedEngine() ?: return super.provideFlutterEngine(context)
+        // Dart reports readiness only once per engine and is already subscribed to the share intents.
+        shareIntentReady = true
+        return engine
+    }
+
+    override fun onDestroy() {
+        val engine = flutterEngine
+        // If a newer activity already exists, it has its own engine and this one is obsolete.
+        if (KeepAliveService.isRunning && current === this && engine != null) {
+            handsOverEngine = true
+            // The method channel handler of this activity stays registered on purpose:
+            // receiving files in the background still needs it, e.g. to write into SAF directories.
+            KeepAliveService.retainEngine(engine)
+        }
+        if (current === this) {
+            current = null
+        }
+        super.onDestroy()
+    }
+
+    override fun shouldDestroyEngineWithHost(): Boolean = !handsOverEngine
+
+    /// Dart stops the server when it receives "detached", so it must not see it when the engine lives on.
+    override fun shouldDispatchAppLifecycleState(): Boolean = !handsOverEngine
+
+    /// The back button leaves the app in the background instead of destroying the activity.
+    override fun popSystemNavigator(): Boolean {
+        if (KeepAliveService.isRunning) {
+            moveTaskToBack(true)
+            return true
+        }
+        return super.popSystemNavigator()
+    }
+
     // Overriding the static methods we need from the Java class, as described
     // in the documentation of `FlutterActivity.NewEngineIntentBuilder`
     companion object {
+        private var current: MainActivity? = null
+
+        fun finishCurrent() {
+            current?.finishAndRemoveTask()
+        }
+
         fun withNewEngine(): NewEngineIntentBuilder {
             return NewEngineIntentBuilder(MainActivity::class.java)
         }
@@ -129,6 +181,28 @@ class MainActivity : FlutterActivity() {
 
                 "getDownloadsDirectory" -> {
                     result.success(getDownloadsDirectory())
+                }
+
+                "startKeepAlive" -> {
+                    result.success(
+                        KeepAliveService.start(
+                            applicationContext,
+                            channelName = call.argument<String>("channelName")!!,
+                            title = call.argument<String>("title")!!,
+                            text = call.argument<String>("text")!!,
+                            exitLabel = call.argument<String>("exitLabel")!!,
+                        )
+                    )
+                }
+
+                "stopKeepAlive" -> {
+                    KeepAliveService.stop(applicationContext)
+                    result.success(null)
+                }
+
+                "setKeepAliveTransferActive" -> {
+                    KeepAliveService.setTransferActive(call.argument<Boolean>("active") == true)
+                    result.success(null)
                 }
 
                 "requestLocalNetworkPermission" -> {

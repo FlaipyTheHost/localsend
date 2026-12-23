@@ -83,6 +83,47 @@ Future<void> flushPendingShareIntentsAndroid() async {
   }
 }
 
+/// Starts the foreground service with the permanent notification, or updates its texts.
+Future<void> startKeepAliveAndroid({
+  required String channelName,
+  required String title,
+  required String text,
+  required String exitLabel,
+}) async {
+  try {
+    final started = await _methodChannel.invokeMethod<bool>('startKeepAlive', {
+      'channelName': channelName,
+      'title': title,
+      'text': text,
+      'exitLabel': exitLabel,
+    });
+    if (started != true) {
+      _logger.warning('The keep alive service was not started');
+    }
+  } catch (e) {
+    _logger.warning('Could not start the keep alive service', e);
+  }
+}
+
+Future<void> stopKeepAliveAndroid() async {
+  try {
+    await _methodChannel.invokeMethod('stopKeepAlive');
+  } catch (e) {
+    _logger.warning('Could not stop the keep alive service', e);
+  }
+}
+
+/// Keeps CPU and Wi-Fi awake while [active]. Does nothing if the keep alive service is not running.
+Future<void> setKeepAliveTransferActiveAndroid(bool active) async {
+  try {
+    await _methodChannel.invokeMethod('setKeepAliveTransferActive', {
+      'active': active,
+    });
+  } catch (e) {
+    _logger.warning('Could not update the keep alive service', e);
+  }
+}
+
 Future<void> openGallery() async {
   _logger.info('Opening gallery');
   await _methodChannel.invokeMethod('openGallery');

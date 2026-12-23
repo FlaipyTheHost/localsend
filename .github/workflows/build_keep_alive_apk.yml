@@ -1,0 +1,63 @@
+name: Build keep-alive APK (fork)
+
+# Builds installable APKs without the release secrets of the main repository.
+# Set the secret FORK_KEYSTORE_BASE64 (a base64 encoded keystore with alias and password "localsend")
+# to sign every build with the same key. Otherwise a throwaway key is generated, which means that
+# the app has to be uninstalled before installing the next build.
+
+on:
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: "3.41.9"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Remove proprietary dependencies
+        run: sh support/scripts/remove_proprietary_dependencies.sh
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+
+      - name: Install Rust
+        run: rustup toolchain install --profile minimal # version from rust-toolchain.toml
+
+      - name: Prepare signing key
+        env:
+          KEYSTORE: ${{ secrets.FORK_KEYSTORE_BASE64 }}
+        run: |
+          STORE="$RUNNER_TEMP/fork.jks"
+          if [ -n "$KEYSTORE" ]; then
+            echo "$KEYSTORE" | base64 -di > "$STORE"
+          else
+            keytool -genkeypair -keystore "$STORE" -alias localsend -storepass localsend -keypass localsend \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=LocalSend fork"
+          fi
+          printf 'storePassword=localsend\nkeyPassword=localsend\nkeyAlias=localsend\nstoreFile=%s\n' "$STORE" > app/android/key.properties
+
+      - name: Dependencies
+        working-directory: app
+        run: flutter pub get
+
+      - name: Analyze
+        working-directory: app
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Build APK
+        working-directory: app
+        run: flutter build apk --split-per-abi
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: localsend-keep-alive-apk
+          path: app/build/app/outputs/flutter-apk/app-*-release.apk

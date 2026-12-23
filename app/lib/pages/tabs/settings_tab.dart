@@ -16,6 +16,7 @@ import 'package:localsend_app/util/alias_generator.dart';
 import 'package:localsend_app/util/device_type_ext.dart';
 import 'package:localsend_app/util/i18n.dart';
 import 'package:localsend_app/util/native/device_info_helper.dart';
+import 'package:localsend_app/util/native/keep_alive_helper.dart';
 import 'package:localsend_app/util/native/macos_channel.dart';
 import 'package:localsend_app/util/native/pick_directory_path.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
@@ -158,6 +159,20 @@ class SettingsTab extends StatelessWidget {
                     ),
                   ],
                 ],
+                if (checkPlatform([TargetPlatform.android]))
+                  _BooleanEntry(
+                    label: t.settingsTab.general.runInBackground,
+                    description: t.settingsTab.general.runInBackgroundDescription,
+                    value: vm.settings.runInBackground,
+                    onChanged: (b) async {
+                      await ref.notifier(settingsProvider).setRunInBackground(b);
+                      if (b) {
+                        await startKeepAlive();
+                      } else {
+                        await stopKeepAlive();
+                      }
+                    },
+                  ),
                 _BooleanEntry(
                   label: t.settingsTab.general.animations,
                   value: vm.settings.enableAnimations,

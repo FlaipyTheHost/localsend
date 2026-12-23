@@ -36,6 +36,7 @@ import 'package:localsend_app/util/native/context_menu_helper.dart';
 import 'package:localsend_app/util/native/cross_file_converters.dart';
 import 'package:localsend_app/util/native/device_info_helper.dart';
 import 'package:localsend_app/util/native/exit_helper.dart';
+import 'package:localsend_app/util/native/keep_alive_helper.dart';
 import 'package:localsend_app/util/native/macos_channel.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/native/tray_helper.dart';
@@ -104,7 +105,16 @@ Future<RefenaContainer> preInit(List<String> args) async {
 
   await initI18n();
 
-  TransferNotification.init(notificationStrings);
+  TransferNotification.init(
+    notificationStrings,
+    // A transfer accepted in the background cannot start its own foreground service (Android 12+),
+    // so the keep alive service has to hold the locks.
+    onActiveChanged: (active) {
+      if (checkPlatform([TargetPlatform.android])) {
+        unawaited(setKeepAliveTransferActiveAndroid(active));
+      }
+    },
+  );
 
   bool startHidden = false;
   if (checkPlatformIsDesktop()) {
@@ -235,6 +245,10 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
     if (context.mounted) {
       context.showSnackBar(e.toString());
     }
+  }
+
+  if (ref.read(settingsProvider).runInBackground) {
+    unawaited(startKeepAlive());
   }
 
   try {

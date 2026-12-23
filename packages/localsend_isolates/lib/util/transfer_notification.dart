@@ -14,11 +14,15 @@ class TransferNotification {
 
   static final _transfers = <String, _Transfer>{};
   static NotificationStrings? _strings;
+  static void Function(bool active)? _onActiveChanged;
 
   /// Injects the translated strings. Must be called before the first transfer starts.
   /// The locale is pinned on app start, so one call is enough.
-  static void init(NotificationStrings strings) {
+  ///
+  /// [onActiveChanged] is called when the first transfer starts and when the last one ends.
+  static void init(NotificationStrings strings, {void Function(bool active)? onActiveChanged}) {
     _strings = strings;
+    _onActiveChanged = onActiveChanged;
   }
 
   /// Whether [update] would reach the notification, so that callers can skip summing up the
@@ -42,6 +46,7 @@ class TransferNotification {
     _transfers[sessionId] = _Transfer(receiving: receiving);
 
     if (isFirst) {
+      _onActiveChanged?.call(true);
       ForegroundService.start(
         channelName: _requiredStrings.titleReceiving,
         title: _title(),
@@ -78,6 +83,7 @@ class TransferNotification {
     }
 
     if (_transfers.isEmpty) {
+      _onActiveChanged?.call(false);
       ForegroundService.stop();
     } else {
       ForegroundService.updateNotification(title: _title(), text: _text());
