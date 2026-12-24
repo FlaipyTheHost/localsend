@@ -968,6 +968,12 @@ class _Translations$settingsTab$general$hy extends Translations$settingsTab$gene
       'Օգտագործեք, եթե պատուհանը մնում է դատարկ, խափանվում է կամ փակվում է գործարկման ժամանակ։ Կկիրառվի վերագործարկումից հետո։';
   @override
   String get animations => 'Անիմացիաներ';
+  @override
+  String get runInBackground => 'Շարունակել աշխատել ֆոնային ռեժիմում';
+  @override
+  String get runInBackgroundNotification => 'Աշխատում է ֆոնային ռեժիմում';
+  @override
+  String get startOnBoot => 'Գործարկել սարքը միացնելիս';
 }
 
 // Path: settingsTab.receive

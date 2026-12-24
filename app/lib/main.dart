@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:localsend_app/config/init.dart';
@@ -70,6 +72,14 @@ class LocalSendApp extends StatelessWidget {
                   // The OS may have invalidated the sockets of the suspended app without any error ever reaching the accept loop.
                   // ignore: discarded_futures
                   ref.notifier(serverProvider).ensureRunning();
+                }
+                if (checkPlatform([TargetPlatform.android])) {
+                  // The app may outlive its activity, and a new activity starts without these window settings.
+                  final navigatorContext = ref.read(navigationProvider).key.currentContext;
+                  if (navigatorContext != null) {
+                    unawaited(updateSystemOverlayStyle(navigatorContext));
+                  }
+                  unawaited(setHighRefreshRate(ref));
                 }
                 if (checkPlatform([TargetPlatform.iOS])) {
                   // The multicast sockets die the same silent way but cannot be probed, so always rebind them.

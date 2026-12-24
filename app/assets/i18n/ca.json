@@ -114,7 +114,10 @@
       "showInContextMenu": "Mostra el LocalSend al menú contextual",
       "softwareRendering": "Renderització per programari",
       "softwareRenderingDescription": "Utilitzeu-ho si la finestra es queda en blanc, presenta errors gràfics o es tanca en iniciar. S'aplica després de reiniciar.",
-      "animations": "Animacions"
+      "animations": "Animacions",
+      "runInBackground": "Mantén en segon pla",
+      "runInBackgroundNotification": "S'està executant en segon pla",
+      "startOnBoot": "Inicia en engegar el dispositiu"
     },
     "receive": {
       "title": "Recepció",

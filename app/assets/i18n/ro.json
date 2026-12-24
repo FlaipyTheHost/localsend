@@ -114,7 +114,10 @@
       "showInContextMenu": "Afișează LocalSend în meniul contextual",
       "softwareRendering": "Randare software",
       "softwareRenderingDescription": "Folosește dacă fereastra rămâne goală, are erori grafice sau se închide la pornire. Se aplică după repornire.",
-      "animations": "Animații"
+      "animations": "Animații",
+      "runInBackground": "Menține activ în fundal",
+      "runInBackgroundNotification": "Rulează în fundal",
+      "startOnBoot": "Pornește odată cu dispozitivul"
     },
     "receive": {
       "title": "Primire",

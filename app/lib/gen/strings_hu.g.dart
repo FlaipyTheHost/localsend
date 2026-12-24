@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$hu extends Translations$settingsTab$gene
       'Akkor használja, ha az ablak üres marad, hibásan jelenik meg vagy indításkor bezárul. Újraindítás után lép életbe.';
   @override
   String get animations => 'Animációk';
+  @override
+  String get runInBackground => 'Futtatás a háttérben';
+  @override
+  String get runInBackgroundNotification => 'Fut a háttérben';
+  @override
+  String get startOnBoot => 'Indítás az eszköz bekapcsolásakor';
 }
 
 // Path: settingsTab.receive

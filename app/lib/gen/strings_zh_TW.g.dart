@@ -886,6 +886,12 @@ class Translations$settingsTab$general$zh_TW extends Translations$settingsTab$ge
   String get softwareRenderingDescription => '若視窗持續空白、顯示異常或啟動時關閉，請啟用此項。重新啟動後生效。';
   @override
   String get animations => '動畫';
+  @override
+  String get runInBackground => '保持在背景執行';
+  @override
+  String get runInBackgroundNotification => '正在背景執行';
+  @override
+  String get startOnBoot => '開機時啟動';
 }
 
 // Path: settingsTab.receive

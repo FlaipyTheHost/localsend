@@ -110,7 +110,10 @@
       "launchAtStartup": "Automatski pokreni nakon prijave",
       "launchMinimized": "Automatsko pokretanje: Pokretanje skriveno",
       "showInContextMenu": "Prikaži LocalSend u kontekstualnom meniju",
-      "animations": "Animacije"
+      "animations": "Animacije",
+      "runInBackground": "Nastavi rad u pozadini",
+      "runInBackgroundNotification": "Radi u pozadini",
+      "startOnBoot": "Pokreni pri uključivanju uređaja"
     },
     "receive": {
       "title": "Primanje",

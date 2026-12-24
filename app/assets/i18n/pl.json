@@ -114,7 +114,10 @@
       "showInContextMenu": "Pokaż LocalSend w menu kontekstowym",
       "softwareRendering": "Renderowanie programowe",
       "softwareRenderingDescription": "Użyj, jeśli okno pozostaje puste, wyświetla się błędnie lub zamyka się przy starcie. Zmiana zadziała po ponownym uruchomieniu.",
-      "animations": "Animacje"
+      "animations": "Animacje",
+      "runInBackground": "Działaj w tle",
+      "runInBackgroundNotification": "Działa w tle",
+      "startOnBoot": "Uruchamiaj po włączeniu urządzenia"
     },
     "receive": {
       "title": "Odbierz",

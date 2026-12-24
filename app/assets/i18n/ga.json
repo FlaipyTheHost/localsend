@@ -114,7 +114,10 @@
       "showInContextMenu": "Taispeáin LocalSend sa roghchlár comhthéacs",
       "softwareRendering": "Rindreáil bogearraí",
       "softwareRenderingDescription": "Úsáid é seo má fhanann an fhuinneog bán, má bhíonn fabhtanna inti nó má dhúnann sí ag an tús. Tagann sé i bhfeidhm tar éis atosaithe.",
-      "animations": "Beochana"
+      "animations": "Beochana",
+      "runInBackground": "Coinnigh ag rith sa chúlra",
+      "runInBackgroundNotification": "Ag rith sa chúlra",
+      "startOnBoot": "Tosaigh nuair a thosaíonn an gléas"
     },
     "receive": {
       "title": "Faigh",

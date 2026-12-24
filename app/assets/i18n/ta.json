@@ -114,7 +114,10 @@
       "showInContextMenu": "சூழல் மெனுவில் LocalSend ஐக் காட்டு",
       "softwareRendering": "மென்பொருள் ரெண்டரிங்",
       "softwareRenderingDescription": "சாளரம் வெறுமையாக இருந்தால், குறைபாடுடன் தோன்றினால் அல்லது தொடக்கத்திலேயே மூடினால் பயன்படுத்தவும். மறுதொடக்கத்திற்குப் பிறகு நடைமுறைக்கு வரும்.",
-      "animations": "அனிமேஷன்கள்"
+      "animations": "அனிமேஷன்கள்",
+      "runInBackground": "பின்னணியில் தொடர்ந்து இயக்கு",
+      "runInBackgroundNotification": "பின்னணியில் இயங்குகிறது",
+      "startOnBoot": "சாதனம் இயங்கத் தொடங்கும்போது தொடங்கு"
     },
     "receive": {
       "title": "பெறு",

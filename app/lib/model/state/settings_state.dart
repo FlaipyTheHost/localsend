@@ -39,6 +39,7 @@ class SettingsState with SettingsStateMappable {
   final bool createChecksums; // create checksums when sending files
   final bool verifyChecksums; // verify checksums when receiving files
   final bool runInBackground; // only Android: keep the server running with a permanent notification
+  final bool startOnBoot; // only Android, requires [runInBackground]
   final int discoveryTimeout;
   final bool advancedSettings;
 
@@ -73,6 +74,7 @@ class SettingsState with SettingsStateMappable {
     required this.createChecksums,
     required this.verifyChecksums,
     required this.runInBackground,
+    required this.startOnBoot,
     required this.discoveryTimeout,
     required this.advancedSettings,
   });

@@ -884,6 +884,12 @@ class _Translations$settingsTab$general$cs extends Translations$settingsTab$gene
       'Použijte, pokud okno zůstává prázdné, má grafické chyby nebo se při spuštění zavře. Projeví se po restartu.';
   @override
   String get animations => 'Animace';
+  @override
+  String get runInBackground => 'Ponechat spuštěné na pozadí';
+  @override
+  String get runInBackgroundNotification => 'Běží na pozadí';
+  @override
+  String get startOnBoot => 'Spustit při zapnutí zařízení';
 }
 
 // Path: settingsTab.receive

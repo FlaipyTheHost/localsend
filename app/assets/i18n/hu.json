@@ -114,7 +114,10 @@
       "showInContextMenu": "A LocalSend megjelenítése a helyi menüben",
       "softwareRendering": "Szoftveres megjelenítés",
       "softwareRenderingDescription": "Akkor használja, ha az ablak üres marad, hibásan jelenik meg vagy indításkor bezárul. Újraindítás után lép életbe.",
-      "animations": "Animációk"
+      "animations": "Animációk",
+      "runInBackground": "Futtatás a háttérben",
+      "runInBackgroundNotification": "Fut a háttérben",
+      "startOnBoot": "Indítás az eszköz bekapcsolásakor"
     },
     "receive": {
       "title": "Fogadás",

@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$de extends Translations$settingsTab$gene
       'Nutze dies, wenn das Fenster leer bleibt, Grafikfehler zeigt oder sich beim Start schließt. Wird nach einem Neustart wirksam.';
   @override
   String get animations => 'Animationen';
+  @override
+  String get runInBackground => 'Im Hintergrund weiter ausführen';
+  @override
+  String get runInBackgroundNotification => 'Läuft im Hintergrund';
+  @override
+  String get startOnBoot => 'Beim Einschalten des Geräts starten';
 }
 
 // Path: settingsTab.receive

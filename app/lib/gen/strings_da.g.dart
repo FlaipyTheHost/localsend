@@ -884,6 +884,12 @@ class _Translations$settingsTab$general$da extends Translations$settingsTab$gene
       'Brug dette, hvis vinduet forbliver tomt, har grafikfejl eller lukker ved start. Træder i kraft efter en genstart.';
   @override
   String get animations => 'Animationer';
+  @override
+  String get runInBackground => 'Bliv ved med at køre i baggrunden';
+  @override
+  String get runInBackgroundNotification => 'Kører i baggrunden';
+  @override
+  String get startOnBoot => 'Start, når enheden tændes';
 }
 
 // Path: settingsTab.receive

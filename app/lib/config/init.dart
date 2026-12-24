@@ -211,6 +211,21 @@ Future<RefenaContainer> preInit(List<String> args) async {
   return container;
 }
 
+/// Android only. The refresh rate belongs to the activity, so it must be set for every new one.
+Future<void> setHighRefreshRate(Ref ref) async {
+  // On some TVs, requesting a high refresh rate can trigger HDMI resync and blank the display when entering or leaving the app.
+  // https://github.com/localsend/localsend/issues/3452
+  if (ref.read(tvProvider)) {
+    return;
+  }
+
+  try {
+    await FlutterDisplayMode.setHighRefreshRate();
+  } catch (e) {
+    _logger.warning('Setting high refresh rate failed', e);
+  }
+}
+
 StreamSubscription? _sharedMediaSubscription;
 
 /// Will be called when home page has been initialized
@@ -218,15 +233,7 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
   await updateSystemOverlayStyle(context);
 
   if (checkPlatform([TargetPlatform.android])) {
-    // On some TVs, requesting a high refresh rate can trigger HDMI resync and blank the display when entering or leaving the app.
-    // https://github.com/localsend/localsend/issues/3452
-    if (!ref.read(tvProvider)) {
-      try {
-        await FlutterDisplayMode.setHighRefreshRate();
-      } catch (e) {
-        _logger.warning('Setting high refresh rate failed', e);
-      }
-    }
+    await setHighRefreshRate(ref);
 
     // Android 17+ blocks multicast discovery and LAN connections until this permission is granted,
     // so ask before the server and discovery start.
@@ -248,7 +255,7 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
   }
 
   if (ref.read(settingsProvider).runInBackground) {
-    unawaited(startKeepAlive());
+    unawaited(startKeepAlive(startOnBoot: ref.read(settingsProvider).startOnBoot));
   }
 
   try {

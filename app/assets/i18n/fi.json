@@ -114,7 +114,10 @@
       "showInContextMenu": "Näytä LocalSend kontekstivalikossa",
       "softwareRendering": "Ohjelmistorenderöinti",
       "softwareRenderingDescription": "Käytä, jos ikkuna jää tyhjäksi, välkkyy tai sulkeutuu käynnistyksessä. Tulee voimaan uudelleenkäynnistyksen jälkeen.",
-      "animations": "Animaatiot"
+      "animations": "Animaatiot",
+      "runInBackground": "Pidä käynnissä taustalla",
+      "runInBackgroundNotification": "Käynnissä taustalla",
+      "startOnBoot": "Käynnistä, kun laite käynnistyy"
     },
     "receive": {
       "title": "Vastaanotto",

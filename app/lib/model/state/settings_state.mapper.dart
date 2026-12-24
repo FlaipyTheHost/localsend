@@ -169,6 +169,11 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
     'runInBackground',
     _$runInBackground,
   );
+  static bool _$startOnBoot(SettingsState v) => v.startOnBoot;
+  static const Field<SettingsState, bool> _f$startOnBoot = Field(
+    'startOnBoot',
+    _$startOnBoot,
+  );
   static int _$discoveryTimeout(SettingsState v) => v.discoveryTimeout;
   static const Field<SettingsState, int> _f$discoveryTimeout = Field(
     'discoveryTimeout',
@@ -212,6 +217,7 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
     #createChecksums: _f$createChecksums,
     #verifyChecksums: _f$verifyChecksums,
     #runInBackground: _f$runInBackground,
+    #startOnBoot: _f$startOnBoot,
     #discoveryTimeout: _f$discoveryTimeout,
     #advancedSettings: _f$advancedSettings,
   };
@@ -248,6 +254,7 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
       createChecksums: data.dec(_f$createChecksums),
       verifyChecksums: data.dec(_f$verifyChecksums),
       runInBackground: data.dec(_f$runInBackground),
+      startOnBoot: data.dec(_f$startOnBoot),
       discoveryTimeout: data.dec(_f$discoveryTimeout),
       advancedSettings: data.dec(_f$advancedSettings),
     );
@@ -350,6 +357,7 @@ abstract class SettingsStateCopyWith<$R, $In extends SettingsState, $Out>
     bool? createChecksums,
     bool? verifyChecksums,
     bool? runInBackground,
+    bool? startOnBoot,
     int? discoveryTimeout,
     bool? advancedSettings,
   });
@@ -414,6 +422,7 @@ class _SettingsStateCopyWithImpl<$R, $Out>
     bool? createChecksums,
     bool? verifyChecksums,
     bool? runInBackground,
+    bool? startOnBoot,
     int? discoveryTimeout,
     bool? advancedSettings,
   }) => $apply(
@@ -452,6 +461,7 @@ class _SettingsStateCopyWithImpl<$R, $Out>
       if (createChecksums != null) #createChecksums: createChecksums,
       if (verifyChecksums != null) #verifyChecksums: verifyChecksums,
       if (runInBackground != null) #runInBackground: runInBackground,
+      if (startOnBoot != null) #startOnBoot: startOnBoot,
       if (discoveryTimeout != null) #discoveryTimeout: discoveryTimeout,
       if (advancedSettings != null) #advancedSettings: advancedSettings,
     }),
@@ -500,6 +510,7 @@ class _SettingsStateCopyWithImpl<$R, $Out>
     createChecksums: data.get(#createChecksums, or: $value.createChecksums),
     verifyChecksums: data.get(#verifyChecksums, or: $value.verifyChecksums),
     runInBackground: data.get(#runInBackground, or: $value.runInBackground),
+    startOnBoot: data.get(#startOnBoot, or: $value.startOnBoot),
     discoveryTimeout: data.get(#discoveryTimeout, or: $value.discoveryTimeout),
     advancedSettings: data.get(#advancedSettings, or: $value.advancedSettings),
   );

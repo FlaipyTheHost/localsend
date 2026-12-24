@@ -10,19 +10,21 @@ final _logger = Logger('KeepAlive');
 /// Shows a permanent notification on Android that keeps the app reachable in the background,
 /// even after it has been swiped away from the recent apps.
 ///
-/// Must be called while the app is in the foreground. Does nothing on other platforms.
-Future<void> startKeepAlive() async {
+/// With [startOnBoot], the app also starts in the background after a reboot.
+///
+/// Must be called while the app is in the foreground, unless it is already running. Does nothing on other platforms.
+Future<void> startKeepAlive({required bool startOnBoot}) async {
   if (!checkPlatform([TargetPlatform.android])) {
     return;
   }
 
-  await _start();
+  await _start(startOnBoot: startOnBoot);
 
   // Android 13+: the service runs either way, but its notification is hidden without this permission.
   try {
     if (await Permission.notification.isDenied && await Permission.notification.request().isGranted) {
       // Post the notification again, now that it is allowed to be visible.
-      await _start();
+      await _start(startOnBoot: startOnBoot);
     }
   } catch (e) {
     _logger.warning('Could not request the notification permission', e);
@@ -36,11 +38,12 @@ Future<void> stopKeepAlive() async {
   await stopKeepAliveAndroid();
 }
 
-Future<void> _start() async {
+Future<void> _start({required bool startOnBoot}) async {
   await startKeepAliveAndroid(
     channelName: t.settingsTab.general.runInBackground,
     title: t.appName,
     text: t.settingsTab.general.runInBackgroundNotification,
     exitLabel: t.tray.closeWindows,
+    startOnBoot: startOnBoot,
   );
 }

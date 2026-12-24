@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$it extends Translations$settingsTab$gene
       'Usalo se la finestra resta vuota, presenta difetti grafici o si chiude all\'avvio. Ha effetto dopo il riavvio.';
   @override
   String get animations => 'Animazioni';
+  @override
+  String get runInBackground => 'Mantieni in esecuzione in background';
+  @override
+  String get runInBackgroundNotification => 'In esecuzione in background';
+  @override
+  String get startOnBoot => 'Avvia all\'accensione del dispositivo';
 }
 
 // Path: settingsTab.receive

@@ -114,7 +114,10 @@
       "showInContextMenu": "نمایش لوکال‌سند در منوی راست‌کلیک",
       "softwareRendering": "رندر نرم‌افزاری",
       "softwareRenderingDescription": "اگر پنجره هنگام اجرا خالی می‌ماند، دچار اختلال می‌شود یا بسته می‌شود، از این گزینه استفاده کنید. پس از راه‌اندازی مجدد اعمال می‌شود.",
-      "animations": "پویانمایی‌ها"
+      "animations": "پویانمایی‌ها",
+      "runInBackground": "ادامهٔ اجرا در پس‌زمینه",
+      "runInBackgroundNotification": "در حال اجرا در پس‌زمینه",
+      "startOnBoot": "شروع با روشن شدن دستگاه"
     },
     "receive": {
       "title": "دریافت",

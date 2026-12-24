@@ -114,7 +114,10 @@
       "showInContextMenu": "Afficher LocalSend dans le menu contextuel",
       "softwareRendering": "Rendu logiciel",
       "softwareRenderingDescription": "À utiliser si la fenêtre reste vide, présente des défauts d'affichage ou se ferme au démarrage. Prend effet après un redémarrage.",
-      "animations": "Animations"
+      "animations": "Animations",
+      "runInBackground": "Garder actif en arrière-plan",
+      "runInBackgroundNotification": "Actif en arrière-plan",
+      "startOnBoot": "Lancer au démarrage de l'appareil"
     },
     "receive": {
       "title": "Réception",

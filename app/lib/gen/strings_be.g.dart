@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$be extends Translations$settingsTab$gene
       'Выкарыстоўвайце, калі акно застаецца пустым, працуе са збоямі або закрываецца пры запуску. Уступіць у сілу пасля перазапуску.';
   @override
   String get animations => 'Анімацыі';
+  @override
+  String get runInBackground => 'Працаваць у фонавым рэжыме';
+  @override
+  String get runInBackgroundNotification => 'Працуе ў фонавым рэжыме';
+  @override
+  String get startOnBoot => 'Запускаць пры ўключэнні прылады';
 }
 
 // Path: settingsTab.receive

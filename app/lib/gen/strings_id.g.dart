@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$id extends Translations$settingsTab$gene
       'Gunakan jika jendela tetap kosong, bermasalah, atau tertutup saat dimulai. Berlaku setelah dimulai ulang.';
   @override
   String get animations => 'Animasi';
+  @override
+  String get runInBackground => 'Tetap berjalan di latar belakang';
+  @override
+  String get runInBackgroundNotification => 'Berjalan di latar belakang';
+  @override
+  String get startOnBoot => 'Mulai saat perangkat dinyalakan';
 }
 
 // Path: settingsTab.receive

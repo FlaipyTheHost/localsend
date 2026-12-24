@@ -967,6 +967,12 @@ class _Translations$settingsTab$general$gu extends Translations$settingsTab$gene
   String get softwareRenderingDescription => 'જો વિન્ડો ખાલી રહે, ગ્લિચ થાય અથવા શરૂ થતાં જ બંધ થઈ જાય તો ઉપયોગ કરો. ફરીથી શરૂ કર્યા પછી લાગુ થશે.';
   @override
   String get animations => 'એનિમેશન';
+  @override
+  String get runInBackground => 'બેકગ્રાઉન્ડમાં ચાલુ રાખો';
+  @override
+  String get runInBackgroundNotification => 'બેકગ્રાઉન્ડમાં ચાલી રહ્યું છે';
+  @override
+  String get startOnBoot => 'ડિવાઇસ ચાલુ થાય ત્યારે શરૂ કરો';
 }
 
 // Path: settingsTab.receive

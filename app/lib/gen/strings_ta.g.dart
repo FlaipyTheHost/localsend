@@ -970,6 +970,12 @@ class _Translations$settingsTab$general$ta extends Translations$settingsTab$gene
       'சாளரம் வெறுமையாக இருந்தால், குறைபாடுடன் தோன்றினால் அல்லது தொடக்கத்திலேயே மூடினால் பயன்படுத்தவும். மறுதொடக்கத்திற்குப் பிறகு நடைமுறைக்கு வரும்.';
   @override
   String get animations => 'அனிமேஷன்கள்';
+  @override
+  String get runInBackground => 'பின்னணியில் தொடர்ந்து இயக்கு';
+  @override
+  String get runInBackgroundNotification => 'பின்னணியில் இயங்குகிறது';
+  @override
+  String get startOnBoot => 'சாதனம் இயங்கத் தொடங்கும்போது தொடங்கு';
 }
 
 // Path: settingsTab.receive

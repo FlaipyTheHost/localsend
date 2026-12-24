@@ -969,6 +969,12 @@ class _Translations$settingsTab$general$ne extends Translations$settingsTab$gene
   String get softwareRenderingDescription => 'विन्डो खाली रहेमा, गडबड भएमा वा सुरु हुँदा बन्द भएमा प्रयोग गर्नुहोस्। पुनः सुरु गरेपछि लागू हुन्छ।';
   @override
   String get animations => 'एनिमेसनहरू';
+  @override
+  String get runInBackground => 'पृष्ठभूमिमा चलिरहन दिनुहोस्';
+  @override
+  String get runInBackgroundNotification => 'पृष्ठभूमिमा चलिरहेको छ';
+  @override
+  String get startOnBoot => 'डिभाइस खुल्दा सुरु गर्नुहोस्';
 }
 
 // Path: settingsTab.receive

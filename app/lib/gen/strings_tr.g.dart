@@ -970,6 +970,12 @@ class _Translations$settingsTab$general$tr extends Translations$settingsTab$gene
       'Pencere boş kalıyor, bozuk görünüyor veya açılışta kapanıyorsa kullanın. Yeniden başlatmadan sonra geçerli olur.';
   @override
   String get animations => 'Animasyonlar';
+  @override
+  String get runInBackground => 'Arka planda çalışmaya devam et';
+  @override
+  String get runInBackgroundNotification => 'Arka planda çalışıyor';
+  @override
+  String get startOnBoot => 'Cihaz açıldığında başlat';
 }
 
 // Path: settingsTab.receive

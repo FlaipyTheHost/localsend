@@ -114,7 +114,10 @@
       "showInContextMenu": "Системийн цэсэнд LocalSend-д харуулах",
       "softwareRendering": "Програм хангамжийн рендеринг",
       "softwareRenderingDescription": "Цонх хоосон хэвээр байх, алдаатай харагдах эсвэл эхлэхдээ хаагдах үед ашиглана уу. Дахин ачаалсны дараа хүчинтэй болно.",
-      "animations": "Анимэйшн"
+      "animations": "Анимэйшн",
+      "runInBackground": "Далд горимд ажиллуулсаар байх",
+      "runInBackgroundNotification": "Далд горимд ажиллаж байна",
+      "startOnBoot": "Төхөөрөмж асахад эхлүүлэх"
     },
     "receive": {
       "title": "Авах",

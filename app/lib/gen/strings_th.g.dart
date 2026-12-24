@@ -970,6 +970,12 @@ class _Translations$settingsTab$general$th extends Translations$settingsTab$gene
   String get softwareRenderingDescription => 'ใช้เมื่อหน้าต่างว่างเปล่า แสดงผลผิดปกติ หรือปิดตัวเมื่อเริ่มต้น มีผลหลังจากเริ่มต้นใหม่';
   @override
   String get animations => 'ภาพเคลื่อนไหว';
+  @override
+  String get runInBackground => 'ทำงานในเบื้องหลังต่อไป';
+  @override
+  String get runInBackgroundNotification => 'กำลังทำงานในเบื้องหลัง';
+  @override
+  String get startOnBoot => 'เริ่มเมื่อเปิดเครื่อง';
 }
 
 // Path: settingsTab.receive

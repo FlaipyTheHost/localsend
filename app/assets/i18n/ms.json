@@ -114,7 +114,10 @@
       "showInContextMenu": "Tunjukkan LocalSend dalam menu konteks",
       "softwareRendering": "Pemaparan perisian",
       "softwareRenderingDescription": "Gunakan jika tetingkap kekal kosong, bermasalah atau tertutup semasa dimulakan. Berkuat kuasa selepas dimulakan semula.",
-      "animations": "Animasi"
+      "animations": "Animasi",
+      "runInBackground": "Terus berjalan di latar belakang",
+      "runInBackgroundNotification": "Berjalan di latar belakang",
+      "startOnBoot": "Mula apabila peranti dihidupkan"
     },
     "receive": {
       "title": "Terima",

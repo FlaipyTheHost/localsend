@@ -1113,11 +1113,11 @@ class Translations$settingsTab$general$en {
   /// en: 'Keep running in background'
   String get runInBackground => 'Keep running in background';
 
-  /// en: 'Shows a permanent notification so that this device can receive files even when the app is closed.'
-  String get runInBackgroundDescription => 'Shows a permanent notification so that this device can receive files even when the app is closed.';
-
   /// en: 'Running in the background'
   String get runInBackgroundNotification => 'Running in the background';
+
+  /// en: 'Start when the device starts'
+  String get startOnBoot => 'Start when the device starts';
 }
 
 // Path: settingsTab.receive

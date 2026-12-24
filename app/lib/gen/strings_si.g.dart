@@ -886,6 +886,12 @@ class _Translations$settingsTab$general$si extends Translations$settingsTab$gene
       'කවුළුව හිස්ව පවතී නම්, දෝෂ සහිතව පෙනේ නම් හෝ ආරම්භයේදීම වැසේ නම් භාවිතා කරන්න. නැවත ආරම්භ කිරීමෙන් පසු ක්‍රියාත්මක වේ.';
   @override
   String get animations => 'ඇනිමේශන්';
+  @override
+  String get runInBackground => 'පසුබිමේ දිගටම ධාවනය කරන්න';
+  @override
+  String get runInBackgroundNotification => 'පසුබිමේ ධාවනය වෙමින්';
+  @override
+  String get startOnBoot => 'උපාංගය ක්‍රියාත්මක වන විට ආරම්භ කරන්න';
 }
 
 // Path: settingsTab.receive

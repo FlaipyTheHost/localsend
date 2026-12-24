@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$uz extends Translations$settingsTab$gene
       'Oyna boʻsh qolsa, buzilib koʻrinsa yoki ishga tushganda yopilsa, foydalaning. Qayta ishga tushirilgandan soʻng kuchga kiradi.';
   @override
   String get animations => 'Animatsiyalar';
+  @override
+  String get runInBackground => 'Orqa fonda ishlashda davom etish';
+  @override
+  String get runInBackgroundNotification => 'Orqa fonda ishlamoqda';
+  @override
+  String get startOnBoot => 'Qurilma yoqilganda ishga tushirish';
 }
 
 // Path: settingsTab.receive

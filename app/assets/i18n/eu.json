@@ -114,7 +114,10 @@
       "showInContextMenu": "Erakutsi LocalSend testuinguru menuan",
       "softwareRendering": "Software bidezko errendatzea",
       "softwareRenderingDescription": "Erabili leihoa hutsik geratzen bada, akatsak baditu edo abiaraztean ixten bada. Berrabiarazi ondoren aplikatuko da.",
-      "animations": "Animazioak"
+      "animations": "Animazioak",
+      "runInBackground": "Mantendu atzeko planoan exekutatzen",
+      "runInBackgroundNotification": "Atzeko planoan exekutatzen",
+      "startOnBoot": "Abiarazi gailua piztean"
     },
     "receive": {
       "title": "Eskuratu",

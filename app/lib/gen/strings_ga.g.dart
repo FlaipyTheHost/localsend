@@ -972,6 +972,12 @@ class _Translations$settingsTab$general$ga extends Translations$settingsTab$gene
       'Úsáid é seo má fhanann an fhuinneog bán, má bhíonn fabhtanna inti nó má dhúnann sí ag an tús. Tagann sé i bhfeidhm tar éis atosaithe.';
   @override
   String get animations => 'Beochana';
+  @override
+  String get runInBackground => 'Coinnigh ag rith sa chúlra';
+  @override
+  String get runInBackgroundNotification => 'Ag rith sa chúlra';
+  @override
+  String get startOnBoot => 'Tosaigh nuair a thosaíonn an gléas';
 }
 
 // Path: settingsTab.receive

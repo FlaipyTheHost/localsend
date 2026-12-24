@@ -114,7 +114,10 @@
       "showInContextMenu": "Прикажи LocalSend у контекстуалном менију",
       "softwareRendering": "Софтверско исцртавање",
       "softwareRenderingDescription": "Користите ако прозор остаје празан, има грешке у приказу или се затвара при покретању. Примењује се након рестартовања.",
-      "animations": "Анимације"
+      "animations": "Анимације",
+      "runInBackground": "Настави рад у позадини",
+      "runInBackgroundNotification": "Ради у позадини",
+      "startOnBoot": "Покрени при укључивању уређаја"
     },
     "receive": {
       "title": "Примање",

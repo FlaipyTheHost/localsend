@@ -969,6 +969,12 @@ class _Translations$settingsTab$general$hi extends Translations$settingsTab$gene
       'यदि विंडो खाली रहती है, गड़बड़ होती है या शुरू होते ही बंद हो जाती है तो उपयोग करें। पुनः प्रारंभ के बाद लागू होगा।';
   @override
   String get animations => 'एनिमेशन';
+  @override
+  String get runInBackground => 'बैकग्राउंड में चालू रखें';
+  @override
+  String get runInBackgroundNotification => 'बैकग्राउंड में चल रहा है';
+  @override
+  String get startOnBoot => 'डिवाइस चालू होने पर शुरू करें';
 }
 
 // Path: settingsTab.receive

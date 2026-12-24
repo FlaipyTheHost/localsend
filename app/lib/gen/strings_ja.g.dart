@@ -881,6 +881,12 @@ class _Translations$settingsTab$general$ja extends Translations$settingsTab$gene
   String get softwareRenderingDescription => 'ウィンドウが真っ白のまま、表示が乱れる、または起動時に閉じる場合に使用します。再起動後に反映されます。';
   @override
   String get animations => 'アニメーション';
+  @override
+  String get runInBackground => 'バックグラウンドで実行し続ける';
+  @override
+  String get runInBackgroundNotification => 'バックグラウンドで実行中';
+  @override
+  String get startOnBoot => 'デバイスの起動時に開始';
 }
 
 // Path: settingsTab.receive

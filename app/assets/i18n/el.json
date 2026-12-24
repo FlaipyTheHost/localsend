@@ -114,7 +114,10 @@
       "showInContextMenu": "Προβολή του LocalSend στο μενού του περιβάλλοντος εργασίας",
       "softwareRendering": "Απόδοση μέσω λογισμικού",
       "softwareRenderingDescription": "Χρησιμοποιήστε το αν το παράθυρο μένει κενό, εμφανίζει σφάλματα ή κλείνει κατά την εκκίνηση. Ισχύει μετά από επανεκκίνηση.",
-      "animations": "Οπτικά εφέ"
+      "animations": "Οπτικά εφέ",
+      "runInBackground": "Διατήρηση εκτέλεσης στο παρασκήνιο",
+      "runInBackgroundNotification": "Εκτελείται στο παρασκήνιο",
+      "startOnBoot": "Εκκίνηση με την ενεργοποίηση της συσκευής"
     },
     "receive": {
       "title": "Λήψη",

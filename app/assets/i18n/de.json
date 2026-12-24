@@ -114,7 +114,10 @@
       "showInContextMenu": "LocalSend im Kontextmenü anzeigen",
       "softwareRendering": "Software-Rendering",
       "softwareRenderingDescription": "Nutze dies, wenn das Fenster leer bleibt, Grafikfehler zeigt oder sich beim Start schließt. Wird nach einem Neustart wirksam.",
-      "animations": "Animationen"
+      "animations": "Animationen",
+      "runInBackground": "Im Hintergrund weiter ausführen",
+      "runInBackgroundNotification": "Läuft im Hintergrund",
+      "startOnBoot": "Beim Einschalten des Geräts starten"
     },
     "receive": {
       "title": "Empfangen",

@@ -978,6 +978,12 @@ class Translations$settingsTab$general$pt_PT extends Translations$settingsTab$ge
       'Utilize se a janela ficar em branco, apresentar falhas ou fechar ao iniciar. Tem efeito após reiniciar.';
   @override
   String get animations => 'Animações';
+  @override
+  String get runInBackground => 'Manter em segundo plano';
+  @override
+  String get runInBackgroundNotification => 'Em execução em segundo plano';
+  @override
+  String get startOnBoot => 'Iniciar ao ligar o dispositivo';
 }
 
 // Path: settingsTab.receive

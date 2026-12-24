@@ -114,7 +114,10 @@
       "showInContextMenu": "Паказваць LocalSend у кантэкстным меню",
       "softwareRendering": "Праграмная візуалізацыя",
       "softwareRenderingDescription": "Выкарыстоўвайце, калі акно застаецца пустым, працуе са збоямі або закрываецца пры запуску. Уступіць у сілу пасля перазапуску.",
-      "animations": "Анімацыі"
+      "animations": "Анімацыі",
+      "runInBackground": "Працаваць у фонавым рэжыме",
+      "runInBackgroundNotification": "Працуе ў фонавым рэжыме",
+      "startOnBoot": "Запускаць пры ўключэнні прылады"
     },
     "receive": {
       "title": "Атрыманне",

@@ -114,7 +114,10 @@
       "showInContextMenu": "إظهار LocalSend في قائمة السياق",
       "softwareRendering": "العرض البرمجي",
       "softwareRenderingDescription": "استخدمه إذا ظلت النافذة فارغة أو ظهرت بها أعطال أو أُغلقت عند البدء. يسري بعد إعادة التشغيل.",
-      "animations": "الرسوم المتحركة"
+      "animations": "الرسوم المتحركة",
+      "runInBackground": "الاستمرار في العمل في الخلفية",
+      "runInBackgroundNotification": "يعمل في الخلفية",
+      "startOnBoot": "البدء عند تشغيل الجهاز"
     },
     "receive": {
       "title": "استلم",

@@ -884,6 +884,12 @@ class _Translations$settingsTab$general$vi extends Translations$settingsTab$gene
   String get softwareRenderingDescription => 'Dùng nếu cửa sổ bị trắng, lỗi hiển thị hoặc tự đóng khi khởi động. Có hiệu lực sau khi khởi động lại.';
   @override
   String get animations => 'Hoạt ảnh';
+  @override
+  String get runInBackground => 'Tiếp tục chạy trong nền';
+  @override
+  String get runInBackgroundNotification => 'Đang chạy trong nền';
+  @override
+  String get startOnBoot => 'Khởi động cùng thiết bị';
 }
 
 // Path: settingsTab.receive

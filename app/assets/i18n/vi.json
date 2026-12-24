@@ -114,7 +114,10 @@
       "showInContextMenu": "Hiển thị LocalSend ở danh mục",
       "softwareRendering": "Kết xuất bằng phần mềm",
       "softwareRenderingDescription": "Dùng nếu cửa sổ bị trắng, lỗi hiển thị hoặc tự đóng khi khởi động. Có hiệu lực sau khi khởi động lại.",
-      "animations": "Hoạt ảnh"
+      "animations": "Hoạt ảnh",
+      "runInBackground": "Tiếp tục chạy trong nền",
+      "runInBackgroundNotification": "Đang chạy trong nền",
+      "startOnBoot": "Khởi động cùng thiết bị"
     },
     "receive": {
       "title": "Nhận",

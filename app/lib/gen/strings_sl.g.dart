@@ -969,6 +969,12 @@ class _Translations$settingsTab$general$sl extends Translations$settingsTab$gene
       'Uporabite, če okno ostane prazno, se napačno prikazuje ali se ob zagonu zapre. Učinkuje po ponovnem zagonu.';
   @override
   String get animations => 'Animacije';
+  @override
+  String get runInBackground => 'Naj deluje v ozadju';
+  @override
+  String get runInBackgroundNotification => 'Deluje v ozadju';
+  @override
+  String get startOnBoot => 'Zaženi ob vklopu naprave';
 }
 
 // Path: settingsTab.receive

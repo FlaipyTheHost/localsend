@@ -971,6 +971,12 @@ class _Translations$settingsTab$general$el extends Translations$settingsTab$gene
       'Χρησιμοποιήστε το αν το παράθυρο μένει κενό, εμφανίζει σφάλματα ή κλείνει κατά την εκκίνηση. Ισχύει μετά από επανεκκίνηση.';
   @override
   String get animations => 'Οπτικά εφέ';
+  @override
+  String get runInBackground => 'Διατήρηση εκτέλεσης στο παρασκήνιο';
+  @override
+  String get runInBackgroundNotification => 'Εκτελείται στο παρασκήνιο';
+  @override
+  String get startOnBoot => 'Εκκίνηση με την ενεργοποίηση της συσκευής';
 }
 
 // Path: settingsTab.receive

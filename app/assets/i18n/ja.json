@@ -114,7 +114,10 @@
       "showInContextMenu": "コンテキストメニューにLocalSendを表示",
       "softwareRendering": "ソフトウェアレンダリング",
       "softwareRenderingDescription": "ウィンドウが真っ白のまま、表示が乱れる、または起動時に閉じる場合に使用します。再起動後に反映されます。",
-      "animations": "アニメーション"
+      "animations": "アニメーション",
+      "runInBackground": "バックグラウンドで実行し続ける",
+      "runInBackgroundNotification": "バックグラウンドで実行中",
+      "startOnBoot": "デバイスの起動時に開始"
     },
     "receive": {
       "title": "受信",

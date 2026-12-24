@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$gl extends Translations$settingsTab$gene
       'Úsao se a xanela queda en branco, presenta erros gráficos ou se pecha ao iniciar. Aplícase despois de reiniciar.';
   @override
   String get animations => 'Animacións';
+  @override
+  String get runInBackground => 'Manter en segundo plano';
+  @override
+  String get runInBackgroundNotification => 'Executándose en segundo plano';
+  @override
+  String get startOnBoot => 'Iniciar ao acender o dispositivo';
 }
 
 // Path: settingsTab.receive

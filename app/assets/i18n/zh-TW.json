@@ -114,7 +114,10 @@
       "showInContextMenu": "在檔案功能表「傳送到」項目中顯示 LocalSend",
       "softwareRendering": "軟體渲染",
       "softwareRenderingDescription": "若視窗持續空白、顯示異常或啟動時關閉，請啟用此項。重新啟動後生效。",
-      "animations": "動畫"
+      "animations": "動畫",
+      "runInBackground": "保持在背景執行",
+      "runInBackgroundNotification": "正在背景執行",
+      "startOnBoot": "開機時啟動"
     },
     "receive": {
       "title": "接收",

@@ -977,6 +977,12 @@ class _Translations$settingsTab$general$fi extends Translations$settingsTab$gene
       'Käytä, jos ikkuna jää tyhjäksi, välkkyy tai sulkeutuu käynnistyksessä. Tulee voimaan uudelleenkäynnistyksen jälkeen.';
   @override
   String get animations => 'Animaatiot';
+  @override
+  String get runInBackground => 'Pidä käynnissä taustalla';
+  @override
+  String get runInBackgroundNotification => 'Käynnissä taustalla';
+  @override
+  String get startOnBoot => 'Käynnistä, kun laite käynnistyy';
 }
 
 // Path: settingsTab.receive

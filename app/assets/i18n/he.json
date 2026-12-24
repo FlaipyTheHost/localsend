@@ -114,7 +114,10 @@
       "showInContextMenu": "הצג את LocalSend בתפריט ההקשר",
       "softwareRendering": "רינדור תוכנה",
       "softwareRenderingDescription": "השתמש באפשרות זו אם החלון נשאר ריק, משתבש או נסגר בעת ההפעלה. ייכנס לתוקף לאחר הפעלה מחדש.",
-      "animations": "אנימציות"
+      "animations": "אנימציות",
+      "runInBackground": "המשך פעולה ברקע",
+      "runInBackgroundNotification": "פועל ברקע",
+      "startOnBoot": "הפעלה עם הדלקת המכשיר"
     },
     "receive": {
       "title": "קבלה",

@@ -114,7 +114,10 @@
       "showInContextMenu": "Покажи LocalSend в контекстното меню",
       "softwareRendering": "Софтуерно изобразяване",
       "softwareRenderingDescription": "Използвайте, ако прозорецът остава празен, работи с проблеми или се затваря при стартиране. Влиза в сила след рестартиране.",
-      "animations": "Анимации"
+      "animations": "Анимации",
+      "runInBackground": "Работа във фонов режим",
+      "runInBackgroundNotification": "Работи във фонов режим",
+      "startOnBoot": "Стартиране при включване на устройството"
     },
     "receive": {
       "title": "Получаване",

@@ -78,6 +78,7 @@ class SettingsService extends PureNotifier<SettingsState> {
     createChecksums: _persistence.getCreateChecksums(),
     verifyChecksums: _persistence.getVerifyChecksums(),
     runInBackground: _persistence.getRunInBackground(),
+    startOnBoot: _persistence.getStartOnBoot(),
     discoveryTimeout: _persistence.getDiscoveryTimeout(),
     advancedSettings: _persistence.getAdvancedSettingsEnabled(),
   );
@@ -317,6 +318,13 @@ class SettingsService extends PureNotifier<SettingsState> {
     await _persistence.setRunInBackground(runInBackground);
     state = state.copyWith(
       runInBackground: runInBackground,
+    );
+  }
+
+  Future<void> setStartOnBoot(bool startOnBoot) async {
+    await _persistence.setStartOnBoot(startOnBoot);
+    state = state.copyWith(
+      startOnBoot: startOnBoot,
     );
   }
 }

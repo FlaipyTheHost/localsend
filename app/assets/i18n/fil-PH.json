@@ -114,7 +114,10 @@
       "showInContextMenu": "Ipakita ang LocalSend sa context menu",
       "softwareRendering": "Software rendering",
       "softwareRenderingDescription": "Gamitin kung nananatiling blangko, nagloloko, o nagsasara ang window pagbukas. Magkakabisa pagkatapos mag-restart.",
-      "animations": "Animations"
+      "animations": "Animations",
+      "runInBackground": "Panatilihing tumatakbo sa background",
+      "runInBackgroundNotification": "Tumatakbo sa background",
+      "startOnBoot": "Magsimula kapag binuksan ang device"
     },
     "receive": {
       "title": "Tumanggap",

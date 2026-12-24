@@ -114,7 +114,10 @@
       "showInContextMenu": "Zobrazit LocalSend v kontextové nabídce",
       "softwareRendering": "Softwarové vykreslování",
       "softwareRenderingDescription": "Použijte, pokud okno zůstává prázdné, má grafické chyby nebo se při spuštění zavře. Projeví se po restartu.",
-      "animations": "Animace"
+      "animations": "Animace",
+      "runInBackground": "Ponechat spuštěné na pozadí",
+      "runInBackgroundNotification": "Běží na pozadí",
+      "startOnBoot": "Spustit při zapnutí zařízení"
     },
     "receive": {
       "title": "Soubory",

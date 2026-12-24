@@ -114,7 +114,10 @@
       "showInContextMenu": "Visa LocalSend i snabbmenyn",
       "softwareRendering": "Programvarurendering",
       "softwareRenderingDescription": "Använd om fönstret förblir tomt, får grafikfel eller stängs vid start. Träder i kraft efter en omstart.",
-      "animations": "Animationer"
+      "animations": "Animationer",
+      "runInBackground": "Fortsätt köra i bakgrunden",
+      "runInBackgroundNotification": "Körs i bakgrunden",
+      "startOnBoot": "Starta när enheten slås på"
     },
     "receive": {
       "title": "Ta emot",

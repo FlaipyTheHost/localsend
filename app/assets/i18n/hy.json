@@ -114,7 +114,10 @@
       "showInContextMenu": "Ցուցադրել LocalSend-ը կոնտեքստային մենյուում",
       "softwareRendering": "Ծրագրային արտապատկերում",
       "softwareRenderingDescription": "Օգտագործեք, եթե պատուհանը մնում է դատարկ, խափանվում է կամ փակվում է գործարկման ժամանակ։ Կկիրառվի վերագործարկումից հետո։",
-      "animations": "Անիմացիաներ"
+      "animations": "Անիմացիաներ",
+      "runInBackground": "Շարունակել աշխատել ֆոնային ռեժիմում",
+      "runInBackgroundNotification": "Աշխատում է ֆոնային ռեժիմում",
+      "startOnBoot": "Գործարկել սարքը միացնելիս"
     },
     "receive": {
       "title": "Ստանալ",

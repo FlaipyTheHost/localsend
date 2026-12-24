@@ -114,7 +114,10 @@
       "showInContextMenu": "سیاق و سباق کے مینو میں LocalSend دکھائیں",
       "softwareRendering": "سافٹ ویئر رینڈرنگ",
       "softwareRenderingDescription": "اگر ونڈو خالی رہے، خراب ہو یا شروع ہوتے ہی بند ہو جائے تو استعمال کریں۔ دوبارہ شروع کرنے کے بعد لاگو ہوگا۔",
-      "animations": "تحریکات"
+      "animations": "تحریکات",
+      "runInBackground": "پس منظر میں چلتے رہنے دیں",
+      "runInBackgroundNotification": "پس منظر میں چل رہا ہے",
+      "startOnBoot": "ڈیوائس آن ہونے پر شروع کریں"
     },
     "receive": {
       "title": "وصول کریں",

@@ -967,6 +967,12 @@ class _Translations$settingsTab$general$ro extends Translations$settingsTab$gene
       'Folosește dacă fereastra rămâne goală, are erori grafice sau se închide la pornire. Se aplică după repornire.';
   @override
   String get animations => 'Animații';
+  @override
+  String get runInBackground => 'Menține activ în fundal';
+  @override
+  String get runInBackgroundNotification => 'Rulează în fundal';
+  @override
+  String get startOnBoot => 'Pornește odată cu dispozitivul';
 }
 
 // Path: settingsTab.receive

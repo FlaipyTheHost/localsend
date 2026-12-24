@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$nl extends Translations$settingsTab$gene
       'Gebruik dit als het venster leeg blijft, haperingen vertoont of bij het opstarten sluit. Wordt na een herstart toegepast.';
   @override
   String get animations => 'Animaties';
+  @override
+  String get runInBackground => 'Op de achtergrond actief houden';
+  @override
+  String get runInBackgroundNotification => 'Actief op de achtergrond';
+  @override
+  String get startOnBoot => 'Starten bij het inschakelen van het apparaat';
 }
 
 // Path: settingsTab.receive

@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$uk extends Translations$settingsTab$gene
       'Використовуйте, якщо вікно залишається порожнім, працює зі збоями або закривається під час запуску. Набуде чинності після перезапуску.';
   @override
   String get animations => 'Анімації';
+  @override
+  String get runInBackground => 'Працювати у фоновому режимі';
+  @override
+  String get runInBackgroundNotification => 'Працює у фоновому режимі';
+  @override
+  String get startOnBoot => 'Запускати під час увімкнення пристрою';
 }
 
 // Path: settingsTab.receive

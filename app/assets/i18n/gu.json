@@ -114,7 +114,10 @@
       "showInContextMenu": "કૉટેક્સ્ટ મેન્યુ માં LocalSend દેખાડો",
       "softwareRendering": "સોફ્ટવેર રેન્ડરિંગ",
       "softwareRenderingDescription": "જો વિન્ડો ખાલી રહે, ગ્લિચ થાય અથવા શરૂ થતાં જ બંધ થઈ જાય તો ઉપયોગ કરો. ફરીથી શરૂ કર્યા પછી લાગુ થશે.",
-      "animations": "એનિમેશન"
+      "animations": "એનિમેશન",
+      "runInBackground": "બેકગ્રાઉન્ડમાં ચાલુ રાખો",
+      "runInBackgroundNotification": "બેકગ્રાઉન્ડમાં ચાલી રહ્યું છે",
+      "startOnBoot": "ડિવાઇસ ચાલુ થાય ત્યારે શરૂ કરો"
     },
     "receive": {
       "title": "સ્વીકારો",

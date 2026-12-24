@@ -114,7 +114,10 @@
       "showInContextMenu": "Tampilkan LocalSend di menu konteks",
       "softwareRendering": "Rendering perangkat lunak",
       "softwareRenderingDescription": "Gunakan jika jendela tetap kosong, bermasalah, atau tertutup saat dimulai. Berlaku setelah dimulai ulang.",
-      "animations": "Animasi"
+      "animations": "Animasi",
+      "runInBackground": "Tetap berjalan di latar belakang",
+      "runInBackgroundNotification": "Berjalan di latar belakang",
+      "startOnBoot": "Mulai saat perangkat dinyalakan"
     },
     "receive": {
       "title": "Menerima",

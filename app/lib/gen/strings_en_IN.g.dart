@@ -889,6 +889,12 @@ class _Translations$settingsTab$general$en_IN extends Translations$settingsTab$g
   String get showInContextMenu => 'Show LocalSend in context menu';
   @override
   String get animations => 'Animations';
+  @override
+  String get runInBackground => 'Keep running in background';
+  @override
+  String get runInBackgroundNotification => 'Running in the background';
+  @override
+  String get startOnBoot => 'Start when the device starts';
 }
 
 // Path: settingsTab.receive

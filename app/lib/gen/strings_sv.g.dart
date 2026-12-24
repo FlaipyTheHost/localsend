@@ -969,6 +969,12 @@ class _Translations$settingsTab$general$sv extends Translations$settingsTab$gene
       'Använd om fönstret förblir tomt, får grafikfel eller stängs vid start. Träder i kraft efter en omstart.';
   @override
   String get animations => 'Animationer';
+  @override
+  String get runInBackground => 'Fortsätt köra i bakgrunden';
+  @override
+  String get runInBackgroundNotification => 'Körs i bakgrunden';
+  @override
+  String get startOnBoot => 'Starta när enheten slås på';
 }
 
 // Path: settingsTab.receive

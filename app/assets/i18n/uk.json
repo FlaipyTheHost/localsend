@@ -114,7 +114,10 @@
       "showInContextMenu": "Відображати LocalSend в контекстному меню",
       "softwareRendering": "Програмний рендеринг",
       "softwareRenderingDescription": "Використовуйте, якщо вікно залишається порожнім, працює зі збоями або закривається під час запуску. Набуде чинності після перезапуску.",
-      "animations": "Анімації"
+      "animations": "Анімації",
+      "runInBackground": "Працювати у фоновому режимі",
+      "runInBackgroundNotification": "Працює у фоновому режимі",
+      "startOnBoot": "Запускати під час увімкнення пристрою"
     },
     "receive": {
       "title": "Отримання",

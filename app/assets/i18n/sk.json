@@ -114,7 +114,10 @@
       "showInContextMenu": "Zobraziť LocalSend v kontextovej ponuke",
       "softwareRendering": "Softvérové vykresľovanie",
       "softwareRenderingDescription": "Použite, ak okno zostáva prázdne, má grafické chyby alebo sa pri spustení zavrie. Prejaví sa po reštarte.",
-      "animations": "Animácie"
+      "animations": "Animácie",
+      "runInBackground": "Ponechať spustené na pozadí",
+      "runInBackgroundNotification": "Beží na pozadí",
+      "startOnBoot": "Spustiť pri zapnutí zariadenia"
     },
     "receive": {
       "title": "Prijať",

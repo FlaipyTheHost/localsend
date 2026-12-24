@@ -968,6 +968,12 @@ class _Translations$settingsTab$general$ar extends Translations$settingsTab$gene
   String get softwareRenderingDescription => 'استخدمه إذا ظلت النافذة فارغة أو ظهرت بها أعطال أو أُغلقت عند البدء. يسري بعد إعادة التشغيل.';
   @override
   String get animations => 'الرسوم المتحركة';
+  @override
+  String get runInBackground => 'الاستمرار في العمل في الخلفية';
+  @override
+  String get runInBackgroundNotification => 'يعمل في الخلفية';
+  @override
+  String get startOnBoot => 'البدء عند تشغيل الجهاز';
 }
 
 // Path: settingsTab.receive

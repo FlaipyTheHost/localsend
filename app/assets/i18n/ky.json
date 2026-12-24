@@ -114,7 +114,10 @@
       "showInContextMenu": "LocalSend'ди контексттик менюда көрсөтүү",
       "softwareRendering": "Программалык рендеринг",
       "softwareRenderingDescription": "Терезе бош бойдон калса, катачылык менен көрсөтүлсө же ишке киргизүүдө жабылып калса колдонуңуз. Кайра иштеткенден кийин күчүнө кирет.",
-      "animations": "Анимациялар"
+      "animations": "Анимациялар",
+      "runInBackground": "Фондо иштете берүү",
+      "runInBackgroundNotification": "Фондо иштеп жатат",
+      "startOnBoot": "Түзмөк күйгүзүлгөндө баштоо"
     },
     "receive": {
       "title": "Кабыл алуу",

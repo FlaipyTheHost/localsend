@@ -114,7 +114,10 @@
       "showInContextMenu": "Amosar LocalSend no menú contextual",
       "softwareRendering": "Renderizado por software",
       "softwareRenderingDescription": "Úsao se a xanela queda en branco, presenta erros gráficos ou se pecha ao iniciar. Aplícase despois de reiniciar.",
-      "animations": "Animacións"
+      "animations": "Animacións",
+      "runInBackground": "Manter en segundo plano",
+      "runInBackgroundNotification": "Executándose en segundo plano",
+      "startOnBoot": "Iniciar ao acender o dispositivo"
     },
     "receive": {
       "title": "Recibir",

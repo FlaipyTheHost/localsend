@@ -114,7 +114,10 @@
       "showInContextMenu": "在“发送到...”文件菜单中显示 LocalSend",
       "softwareRendering": "软件渲染",
       "softwareRenderingDescription": "如果窗口一直空白、显示异常或启动时闪退，请启用此项。重启后生效。",
-      "animations": "动画效果"
+      "animations": "动画效果",
+      "runInBackground": "保持在后台运行",
+      "runInBackgroundNotification": "正在后台运行",
+      "startOnBoot": "开机时启动"
     },
     "receive": {
       "title": "接收",

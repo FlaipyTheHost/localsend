@@ -114,7 +114,10 @@
       "showInContextMenu": "Sağ tık menüsünde LocalSend'i göster",
       "softwareRendering": "Yazılımsal işleme",
       "softwareRenderingDescription": "Pencere boş kalıyor, bozuk görünüyor veya açılışta kapanıyorsa kullanın. Yeniden başlatmadan sonra geçerli olur.",
-      "animations": "Animasyonlar"
+      "animations": "Animasyonlar",
+      "runInBackground": "Arka planda çalışmaya devam et",
+      "runInBackgroundNotification": "Arka planda çalışıyor",
+      "startOnBoot": "Cihaz açıldığında başlat"
     },
     "receive": {
       "title": "Alma",

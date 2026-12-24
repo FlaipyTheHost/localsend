@@ -114,7 +114,10 @@
       "showInContextMenu": "Prikaži LocalSend v kontekstnem meniju",
       "softwareRendering": "Programsko upodabljanje",
       "softwareRenderingDescription": "Uporabite, če okno ostane prazno, se napačno prikazuje ali se ob zagonu zapre. Učinkuje po ponovnem zagonu.",
-      "animations": "Animacije"
+      "animations": "Animacije",
+      "runInBackground": "Naj deluje v ozadju",
+      "runInBackgroundNotification": "Deluje v ozadju",
+      "startOnBoot": "Zaženi ob vklopu naprave"
     },
     "receive": {
       "title": "Prejem",

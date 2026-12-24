@@ -114,7 +114,10 @@
       "showInContextMenu": "แสดง LocalSend ในเมนูคลิกขวา",
       "softwareRendering": "เรนเดอร์ด้วยซอฟต์แวร์",
       "softwareRenderingDescription": "ใช้เมื่อหน้าต่างว่างเปล่า แสดงผลผิดปกติ หรือปิดตัวเมื่อเริ่มต้น มีผลหลังจากเริ่มต้นใหม่",
-      "animations": "ภาพเคลื่อนไหว"
+      "animations": "ภาพเคลื่อนไหว",
+      "runInBackground": "ทำงานในเบื้องหลังต่อไป",
+      "runInBackgroundNotification": "กำลังทำงานในเบื้องหลัง",
+      "startOnBoot": "เริ่มเมื่อเปิดเครื่อง"
     },
     "receive": {
       "title": "รับ",

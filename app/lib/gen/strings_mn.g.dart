@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$mn extends Translations$settingsTab$gene
       'Цонх хоосон хэвээр байх, алдаатай харагдах эсвэл эхлэхдээ хаагдах үед ашиглана уу. Дахин ачаалсны дараа хүчинтэй болно.';
   @override
   String get animations => 'Анимэйшн';
+  @override
+  String get runInBackground => 'Далд горимд ажиллуулсаар байх';
+  @override
+  String get runInBackgroundNotification => 'Далд горимд ажиллаж байна';
+  @override
+  String get startOnBoot => 'Төхөөрөмж асахад эхлүүлэх';
 }
 
 // Path: settingsTab.receive

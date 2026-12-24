@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$ur extends Translations$settingsTab$gene
       'اگر ونڈو خالی رہے، خراب ہو یا شروع ہوتے ہی بند ہو جائے تو استعمال کریں۔ دوبارہ شروع کرنے کے بعد لاگو ہوگا۔';
   @override
   String get animations => 'تحریکات';
+  @override
+  String get runInBackground => 'پس منظر میں چلتے رہنے دیں';
+  @override
+  String get runInBackgroundNotification => 'پس منظر میں چل رہا ہے';
+  @override
+  String get startOnBoot => 'ڈیوائس آن ہونے پر شروع کریں';
 }
 
 // Path: settingsTab.receive

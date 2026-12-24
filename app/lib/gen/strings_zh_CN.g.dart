@@ -969,6 +969,12 @@ class Translations$settingsTab$general$zh_CN extends Translations$settingsTab$ge
   String get softwareRenderingDescription => '如果窗口一直空白、显示异常或启动时闪退，请启用此项。重启后生效。';
   @override
   String get animations => '动画效果';
+  @override
+  String get runInBackground => '保持在后台运行';
+  @override
+  String get runInBackgroundNotification => '正在后台运行';
+  @override
+  String get startOnBoot => '开机时启动';
 }
 
 // Path: settingsTab.receive

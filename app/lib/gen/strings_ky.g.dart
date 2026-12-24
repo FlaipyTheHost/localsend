@@ -970,6 +970,12 @@ class _Translations$settingsTab$general$ky extends Translations$settingsTab$gene
       'Терезе бош бойдон калса, катачылык менен көрсөтүлсө же ишке киргизүүдө жабылып калса колдонуңуз. Кайра иштеткенден кийин күчүнө кирет.';
   @override
   String get animations => 'Анимациялар';
+  @override
+  String get runInBackground => 'Фондо иштете берүү';
+  @override
+  String get runInBackgroundNotification => 'Фондо иштеп жатат';
+  @override
+  String get startOnBoot => 'Түзмөк күйгүзүлгөндө баштоо';
 }
 
 // Path: settingsTab.receive

@@ -964,6 +964,12 @@ class Translations$settingsTab$general$sr extends Translations$settingsTab$gener
   String get showInContextMenu => 'Prikaži LocalSend u kontekstualnom meniju';
   @override
   String get animations => 'Animacije';
+  @override
+  String get runInBackground => 'Nastavi rad u pozadini';
+  @override
+  String get runInBackgroundNotification => 'Radi u pozadini';
+  @override
+  String get startOnBoot => 'Pokreni pri uključivanju uređaja';
 }
 
 // Path: settingsTab.receive

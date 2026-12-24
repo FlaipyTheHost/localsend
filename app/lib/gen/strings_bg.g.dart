@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$bg extends Translations$settingsTab$gene
       'Използвайте, ако прозорецът остава празен, работи с проблеми или се затваря при стартиране. Влиза в сила след рестартиране.';
   @override
   String get animations => 'Анимации';
+  @override
+  String get runInBackground => 'Работа във фонов режим';
+  @override
+  String get runInBackgroundNotification => 'Работи във фонов режим';
+  @override
+  String get startOnBoot => 'Стартиране при включване на устройството';
 }
 
 // Path: settingsTab.receive

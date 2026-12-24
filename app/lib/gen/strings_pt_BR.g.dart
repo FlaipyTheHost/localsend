@@ -969,10 +969,9 @@ class Translations$settingsTab$general$pt_BR extends Translations$settingsTab$ge
   @override
   String get runInBackground => 'Manter em segundo plano';
   @override
-  String get runInBackgroundDescription =>
-      'Mostra uma notificação permanente para que este dispositivo possa receber arquivos mesmo com o app fechado.';
-  @override
   String get runInBackgroundNotification => 'Rodando em segundo plano';
+  @override
+  String get startOnBoot => 'Iniciar junto com o celular';
 }
 
 // Path: settingsTab.receive

@@ -970,6 +970,12 @@ class _Translations$settingsTab$general$km extends Translations$settingsTab$gene
       'ប្រើប្រសិនបើផ្ទាំងវីនដូនៅទទេ មានបញ្ហាបង្ហាញ ឬបិទនៅពេលចាប់ផ្តើម។ មានប្រសិទ្ធភាពបន្ទាប់ពីចាប់ផ្តើមឡើងវិញ។';
   @override
   String get animations => 'ចលនារស់រវើក';
+  @override
+  String get runInBackground => 'បន្តដំណើរការក្នុងផ្ទៃខាងក្រោយ';
+  @override
+  String get runInBackgroundNotification => 'កំពុងដំណើរការក្នុងផ្ទៃខាងក្រោយ';
+  @override
+  String get startOnBoot => 'ចាប់ផ្តើមនៅពេលបើកឧបករណ៍';
 }
 
 // Path: settingsTab.receive

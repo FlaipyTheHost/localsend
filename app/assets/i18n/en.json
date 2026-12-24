@@ -116,8 +116,8 @@
       "softwareRenderingDescription": "Use if the window stays blank, glitches or closes on start. Takes effect after a restart.",
       "animations": "Animations",
       "runInBackground": "Keep running in background",
-      "runInBackgroundDescription": "Shows a permanent notification so that this device can receive files even when the app is closed.",
-      "runInBackgroundNotification": "Running in the background"
+      "runInBackgroundNotification": "Running in the background",
+      "startOnBoot": "Start when the device starts"
     },
     "receive": {
       "title": "Receive",

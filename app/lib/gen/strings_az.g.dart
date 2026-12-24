@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$az extends Translations$settingsTab$gene
       'Pəncərə boş qalırsa, nasaz görünürsə və ya açılışda bağlanırsa istifadə edin. Yenidən başladıqdan sonra qüvvəyə minir.';
   @override
   String get animations => 'Animasiyalar';
+  @override
+  String get runInBackground => 'Arxa planda işləməyə davam et';
+  @override
+  String get runInBackgroundNotification => 'Arxa planda işləyir';
+  @override
+  String get startOnBoot => 'Cihaz açılanda başlat';
 }
 
 // Path: settingsTab.receive

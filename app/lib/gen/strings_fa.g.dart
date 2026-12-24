@@ -970,6 +970,12 @@ class _Translations$settingsTab$general$fa extends Translations$settingsTab$gene
       'اگر پنجره هنگام اجرا خالی می‌ماند، دچار اختلال می‌شود یا بسته می‌شود، از این گزینه استفاده کنید. پس از راه‌اندازی مجدد اعمال می‌شود.';
   @override
   String get animations => 'پویانمایی‌ها';
+  @override
+  String get runInBackground => 'ادامهٔ اجرا در پس‌زمینه';
+  @override
+  String get runInBackgroundNotification => 'در حال اجرا در پس‌زمینه';
+  @override
+  String get startOnBoot => 'شروع با روشن شدن دستگاه';
 }
 
 // Path: settingsTab.receive

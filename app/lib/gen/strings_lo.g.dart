@@ -965,6 +965,12 @@ class _Translations$settingsTab$general$lo extends Translations$settingsTab$gene
   String get softwareRenderingDescription => 'ໃຊ້ເມື່ອໜ້າຕ່າງວ່າງເປົ່າ, ສະແດງຜົນຜິດປົກກະຕິ ຫຼື ປິດເອງເມື່ອເລີ່ມ. ມີຜົນຫຼັງຈາກເລີ່ມໃໝ່.';
   @override
   String get animations => 'ອະນິເມຊັນ';
+  @override
+  String get runInBackground => 'ໃຫ້ເຮັດວຽກຢູ່ພື້ນຫຼັງຕໍ່ໄປ';
+  @override
+  String get runInBackgroundNotification => 'ກຳລັງເຮັດວຽກຢູ່ພື້ນຫຼັງ';
+  @override
+  String get startOnBoot => 'ເລີ່ມເມື່ອເປີດອຸປະກອນ';
 }
 
 // Path: settingsTab.receive

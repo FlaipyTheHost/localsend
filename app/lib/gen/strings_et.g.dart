@@ -884,6 +884,12 @@ class _Translations$settingsTab$general$et extends Translations$settingsTab$gene
   String get softwareRenderingDescription => 'Kasuta, kui aken jääb tühjaks, vilgub või sulgub käivitamisel. Jõustub pärast uuesti käivitamist.';
   @override
   String get animations => 'Animatsioonid';
+  @override
+  String get runInBackground => 'Hoia taustal töös';
+  @override
+  String get runInBackgroundNotification => 'Töötab taustal';
+  @override
+  String get startOnBoot => 'Käivita seadme sisselülitamisel';
 }
 
 // Path: settingsTab.receive

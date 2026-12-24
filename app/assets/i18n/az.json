@@ -114,7 +114,10 @@
       "showInContextMenu": "Məzmun menyusunda LocalSend-i göstər",
       "softwareRendering": "Proqram təminatı ilə renderləmə",
       "softwareRenderingDescription": "Pəncərə boş qalırsa, nasaz görünürsə və ya açılışda bağlanırsa istifadə edin. Yenidən başladıqdan sonra qüvvəyə minir.",
-      "animations": "Animasiyalar"
+      "animations": "Animasiyalar",
+      "runInBackground": "Arxa planda işləməyə davam et",
+      "runInBackgroundNotification": "Arxa planda işləyir",
+      "startOnBoot": "Cihaz açılanda başlat"
     },
     "receive": {
       "title": "Qəbul et",

@@ -402,6 +402,24 @@ class MockPersistenceService extends _i1.Mock implements _i4.PersistenceService 
           as _i5.Future<void>);
 
   @override
+  bool getStartOnBoot() =>
+      (super.noSuchMethod(
+            Invocation.method(#getStartOnBoot, []),
+            returnValue: false,
+            returnValueForMissingStub: false,
+          )
+          as bool);
+
+  @override
+  _i5.Future<void> setStartOnBoot(bool? startOnBoot) =>
+      (super.noSuchMethod(
+            Invocation.method(#setStartOnBoot, [startOnBoot]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
   String getMulticastGroup() =>
       (super.noSuchMethod(
             Invocation.method(#getMulticastGroup, []),

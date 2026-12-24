@@ -884,6 +884,12 @@ class _Translations$settingsTab$general$ml extends Translations$settingsTab$gene
       'വിൻഡോ ശൂന്യമായി തുടരുകയോ തകരാറിലാവുകയോ തുടങ്ങുമ്പോൾ തന്നെ ക്ലോസ് ആവുകയോ ചെയ്താൽ ഉപയോഗിക്കുക. റീസ്റ്റാർട്ട് ചെയ്ത ശേഷം പ്രാബല്യത്തിൽ വരും.';
   @override
   String get animations => 'അനിമേഷനുകൾ';
+  @override
+  String get runInBackground => 'പശ്ചാത്തലത്തിൽ പ്രവർത്തിക്കുന്നത് തുടരുക';
+  @override
+  String get runInBackgroundNotification => 'പശ്ചാത്തലത്തിൽ പ്രവർത്തിക്കുന്നു';
+  @override
+  String get startOnBoot => 'ഉപകരണം ഓണാകുമ്പോൾ ആരംഭിക്കുക';
 }
 
 // Path: settingsTab.receive

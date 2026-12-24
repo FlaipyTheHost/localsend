@@ -886,6 +886,12 @@ class _Translations$settingsTab$general$fr extends Translations$settingsTab$gene
       'À utiliser si la fenêtre reste vide, présente des défauts d\'affichage ou se ferme au démarrage. Prend effet après un redémarrage.';
   @override
   String get animations => 'Animations';
+  @override
+  String get runInBackground => 'Garder actif en arrière-plan';
+  @override
+  String get runInBackgroundNotification => 'Actif en arrière-plan';
+  @override
+  String get startOnBoot => 'Lancer au démarrage de l\'appareil';
 }
 
 // Path: settingsTab.receive

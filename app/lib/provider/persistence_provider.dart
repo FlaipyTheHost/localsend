@@ -95,6 +95,7 @@ const _receiveViaLinkAutoAccept = 'ls_receive_via_link_auto_accept';
 const _createChecksums = 'ls_create_checksums';
 const _verifyChecksums = 'ls_verify_checksums';
 const _runInBackground = 'ls_run_in_background';
+const _startOnBoot = 'ls_start_on_boot';
 const _advancedSettingsKey = 'ls_advanced_settings';
 const _whatsNewKey = 'ls_whats_new';
 
@@ -419,6 +420,14 @@ class PersistenceService {
 
   Future<void> setRunInBackground(bool runInBackground) async {
     await _prefs.setBool(_runInBackground, runInBackground);
+  }
+
+  bool getStartOnBoot() {
+    return _prefs.getBool(_startOnBoot) ?? true;
+  }
+
+  Future<void> setStartOnBoot(bool startOnBoot) async {
+    await _prefs.setBool(_startOnBoot, startOnBoot);
   }
 
   String getMulticastGroup() {

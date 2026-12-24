@@ -114,7 +114,10 @@
       "showInContextMenu": "কনটেক্সট মেনুতে LocalSend দেখান",
       "softwareRendering": "সফটওয়্যার রেন্ডারিং",
       "softwareRenderingDescription": "উইন্ডো ফাঁকা থাকলে, গ্লিচ করলে বা শুরুতেই বন্ধ হয়ে গেলে ব্যবহার করুন। রিস্টার্টের পরে কার্যকর হবে।",
-      "animations": "অ্যানিমেশন"
+      "animations": "অ্যানিমেশন",
+      "runInBackground": "ব্যাকগ্রাউন্ডে চালু রাখুন",
+      "runInBackgroundNotification": "ব্যাকগ্রাউন্ডে চলছে",
+      "startOnBoot": "ডিভাইস চালু হলে শুরু করুন"
     },
     "receive": {
       "title": "রিসিভ",

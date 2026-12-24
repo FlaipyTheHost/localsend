@@ -114,7 +114,10 @@
       "showInContextMenu": "Mostrar LocalSend no menu de contexto",
       "softwareRendering": "Renderização por software",
       "softwareRenderingDescription": "Utilize se a janela ficar em branco, apresentar falhas ou fechar ao iniciar. Tem efeito após reiniciar.",
-      "animations": "Animações"
+      "animations": "Animações",
+      "runInBackground": "Manter em segundo plano",
+      "runInBackgroundNotification": "Em execução em segundo plano",
+      "startOnBoot": "Iniciar ao ligar o dispositivo"
     },
     "receive": {
       "title": "Recepção",

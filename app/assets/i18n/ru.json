@@ -114,7 +114,10 @@
       "showInContextMenu": "Отображать LocalSend в контекстном меню",
       "softwareRendering": "Программная отрисовка",
       "softwareRenderingDescription": "Используйте, если окно остается пустым, работает со сбоями или закрывается при запуске. Вступает в силу после перезапуска.",
-      "animations": "Анимации"
+      "animations": "Анимации",
+      "runInBackground": "Работать в фоновом режиме",
+      "runInBackgroundNotification": "Работает в фоновом режиме",
+      "startOnBoot": "Запускать при включении устройства"
     },
     "receive": {
       "title": "Получение",

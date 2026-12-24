@@ -114,7 +114,10 @@
       "showInContextMenu": "LocalSendni kontekst menyusida koʻrsatish",
       "softwareRendering": "Dasturiy renderlash",
       "softwareRenderingDescription": "Oyna boʻsh qolsa, buzilib koʻrinsa yoki ishga tushganda yopilsa, foydalaning. Qayta ishga tushirilgandan soʻng kuchga kiradi.",
-      "animations": "Animatsiyalar"
+      "animations": "Animatsiyalar",
+      "runInBackground": "Orqa fonda ishlashda davom etish",
+      "runInBackgroundNotification": "Orqa fonda ishlamoqda",
+      "startOnBoot": "Qurilma yoqilganda ishga tushirish"
     },
     "receive": {
       "title": "Qabul qilish",

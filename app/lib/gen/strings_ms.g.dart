@@ -967,6 +967,12 @@ class _Translations$settingsTab$general$ms extends Translations$settingsTab$gene
       'Gunakan jika tetingkap kekal kosong, bermasalah atau tertutup semasa dimulakan. Berkuat kuasa selepas dimulakan semula.';
   @override
   String get animations => 'Animasi';
+  @override
+  String get runInBackground => 'Terus berjalan di latar belakang';
+  @override
+  String get runInBackgroundNotification => 'Berjalan di latar belakang';
+  @override
+  String get startOnBoot => 'Mula apabila peranti dihidupkan';
 }
 
 // Path: settingsTab.receive

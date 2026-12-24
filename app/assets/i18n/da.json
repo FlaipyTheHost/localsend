@@ -114,7 +114,10 @@
       "showInContextMenu": "Vis LocalSend i kontekstmenu",
       "softwareRendering": "Softwarerendering",
       "softwareRenderingDescription": "Brug dette, hvis vinduet forbliver tomt, har grafikfejl eller lukker ved start. Træder i kraft efter en genstart.",
-      "animations": "Animationer"
+      "animations": "Animationer",
+      "runInBackground": "Bliv ved med at køre i baggrunden",
+      "runInBackgroundNotification": "Kører i baggrunden",
+      "startOnBoot": "Start, når enheden tændes"
     },
     "receive": {
       "title": "Modtag",

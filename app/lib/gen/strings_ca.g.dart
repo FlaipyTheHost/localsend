@@ -971,6 +971,12 @@ class _Translations$settingsTab$general$ca extends Translations$settingsTab$gene
       'Utilitzeu-ho si la finestra es queda en blanc, presenta errors gràfics o es tanca en iniciar. S\'aplica després de reiniciar.';
   @override
   String get animations => 'Animacions';
+  @override
+  String get runInBackground => 'Mantén en segon pla';
+  @override
+  String get runInBackgroundNotification => 'S\'està executant en segon pla';
+  @override
+  String get startOnBoot => 'Inicia en engegar el dispositiu';
 }
 
 // Path: settingsTab.receive

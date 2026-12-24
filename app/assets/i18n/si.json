@@ -114,7 +114,10 @@
       "showInContextMenu": "Context මෙනුව තුළ LocalSend පෙන්වන්න",
       "softwareRendering": "මෘදුකාංග විදැහුම්කරණය",
       "softwareRenderingDescription": "කවුළුව හිස්ව පවතී නම්, දෝෂ සහිතව පෙනේ නම් හෝ ආරම්භයේදීම වැසේ නම් භාවිතා කරන්න. නැවත ආරම්භ කිරීමෙන් පසු ක්‍රියාත්මක වේ.",
-      "animations": "ඇනිමේශන්"
+      "animations": "ඇනිමේශන්",
+      "runInBackground": "පසුබිමේ දිගටම ධාවනය කරන්න",
+      "runInBackgroundNotification": "පසුබිමේ ධාවනය වෙමින්",
+      "startOnBoot": "උපාංගය ක්‍රියාත්මක වන විට ආරම්භ කරන්න"
     },
     "receive": {
       "title": "ලබාගන්න",

@@ -114,7 +114,10 @@
       "showInContextMenu": "Mostra LocalSend nel menù contestuale",
       "softwareRendering": "Rendering software",
       "softwareRenderingDescription": "Usalo se la finestra resta vuota, presenta difetti grafici o si chiude all'avvio. Ha effetto dopo il riavvio.",
-      "animations": "Animazioni"
+      "animations": "Animazioni",
+      "runInBackground": "Mantieni in esecuzione in background",
+      "runInBackgroundNotification": "In esecuzione in background",
+      "startOnBoot": "Avvia all'accensione del dispositivo"
     },
     "receive": {
       "title": "Ricevi",

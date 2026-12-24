@@ -162,15 +162,23 @@ class SettingsTab extends StatelessWidget {
                 if (checkPlatform([TargetPlatform.android]))
                   _BooleanEntry(
                     label: t.settingsTab.general.runInBackground,
-                    description: t.settingsTab.general.runInBackgroundDescription,
                     value: vm.settings.runInBackground,
                     onChanged: (b) async {
                       await ref.notifier(settingsProvider).setRunInBackground(b);
                       if (b) {
-                        await startKeepAlive();
+                        await startKeepAlive(startOnBoot: vm.settings.startOnBoot);
                       } else {
                         await stopKeepAlive();
                       }
+                    },
+                  ),
+                if (checkPlatform([TargetPlatform.android]) && vm.settings.runInBackground)
+                  _BooleanEntry(
+                    label: t.settingsTab.general.startOnBoot,
+                    value: vm.settings.startOnBoot,
+                    onChanged: (b) async {
+                      await ref.notifier(settingsProvider).setStartOnBoot(b);
+                      await startKeepAlive(startOnBoot: b);
                     },
                   ),
                 _BooleanEntry(

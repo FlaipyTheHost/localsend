@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$eu extends Translations$settingsTab$gene
       'Erabili leihoa hutsik geratzen bada, akatsak baditu edo abiaraztean ixten bada. Berrabiarazi ondoren aplikatuko da.';
   @override
   String get animations => 'Animazioak';
+  @override
+  String get runInBackground => 'Mantendu atzeko planoan exekutatzen';
+  @override
+  String get runInBackgroundNotification => 'Atzeko planoan exekutatzen';
+  @override
+  String get startOnBoot => 'Abiarazi gailua piztean';
 }
 
 // Path: settingsTab.receive

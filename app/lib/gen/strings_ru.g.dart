@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$ru extends Translations$settingsTab$gene
       'Используйте, если окно остается пустым, работает со сбоями или закрывается при запуске. Вступает в силу после перезапуска.';
   @override
   String get animations => 'Анимации';
+  @override
+  String get runInBackground => 'Работать в фоновом режиме';
+  @override
+  String get runInBackgroundNotification => 'Работает в фоновом режиме';
+  @override
+  String get startOnBoot => 'Запускать при включении устройства';
 }
 
 // Path: settingsTab.receive

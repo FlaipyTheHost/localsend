@@ -882,6 +882,12 @@ class _Translations$settingsTab$general$he extends Translations$settingsTab$gene
   String get softwareRenderingDescription => 'השתמש באפשרות זו אם החלון נשאר ריק, משתבש או נסגר בעת ההפעלה. ייכנס לתוקף לאחר הפעלה מחדש.';
   @override
   String get animations => 'אנימציות';
+  @override
+  String get runInBackground => 'המשך פעולה ברקע';
+  @override
+  String get runInBackgroundNotification => 'פועל ברקע';
+  @override
+  String get startOnBoot => 'הפעלה עם הדלקת המכשיר';
 }
 
 // Path: settingsTab.receive

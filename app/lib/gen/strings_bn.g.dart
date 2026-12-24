@@ -969,6 +969,12 @@ class _Translations$settingsTab$general$bn extends Translations$settingsTab$gene
   String get softwareRenderingDescription => 'উইন্ডো ফাঁকা থাকলে, গ্লিচ করলে বা শুরুতেই বন্ধ হয়ে গেলে ব্যবহার করুন। রিস্টার্টের পরে কার্যকর হবে।';
   @override
   String get animations => 'অ্যানিমেশন';
+  @override
+  String get runInBackground => 'ব্যাকগ্রাউন্ডে চালু রাখুন';
+  @override
+  String get runInBackgroundNotification => 'ব্যাকগ্রাউন্ডে চলছে';
+  @override
+  String get startOnBoot => 'ডিভাইস চালু হলে শুরু করুন';
 }
 
 // Path: settingsTab.receive

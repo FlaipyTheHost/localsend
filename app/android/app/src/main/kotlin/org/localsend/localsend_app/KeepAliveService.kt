@@ -14,6 +14,8 @@ import android.os.IBinder
 import android.os.PowerManager
 import android.util.Log
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.dart.DartExecutor
+import io.flutter.plugin.common.MethodChannel
 
 private const val TAG = "KeepAliveService"
 private const val CHANNEL_ID = "localsend_keep_alive"
@@ -22,10 +24,15 @@ private const val CHANNEL_ID = "localsend_keep_alive"
 private const val NOTIFICATION_ID = 2
 
 private const val ACTION_EXIT = "org.localsend.localsend_app.EXIT"
-private const val EXTRA_CHANNEL_NAME = "channelName"
-private const val EXTRA_TITLE = "title"
-private const val EXTRA_TEXT = "text"
-private const val EXTRA_EXIT_LABEL = "exitLabel"
+private const val ACTION_START_ENGINE = "org.localsend.localsend_app.START_ENGINE"
+
+// The texts are stored, because the service has to show the notification on boot before Dart runs.
+private const val PREFS = "keep_alive"
+private const val KEY_CHANNEL_NAME = "channelName"
+private const val KEY_TITLE = "title"
+private const val KEY_TEXT = "text"
+private const val KEY_EXIT_LABEL = "exitLabel"
+private const val KEY_START_ON_BOOT = "startOnBoot"
 
 /// Upper bound in case a transfer is never reported as finished.
 private const val LOCK_TIMEOUT_MS = 6 * 60 * 60 * 1000L
@@ -36,7 +43,10 @@ private const val LOCK_TIMEOUT_MS = 6 * 60 * 60 * 1000L
 /// [FlutterEngine], which by default dies with the activity, e.g. when the user swipes the app away
 /// from the recent apps. So [MainActivity] hands the engine over to this service when it is destroyed.
 ///
-/// The type is "connectedDevice" because "dataSync" is limited to 6 hours per day since Android 15.
+/// After a reboot there is no activity at all, so the service creates the engine itself.
+///
+/// The type is "connectedDevice" because "dataSync" is limited to 6 hours per day since Android 15
+/// and must not be started on boot.
 class KeepAliveService : Service() {
     companion object {
         /// Only accessed from the main thread.
@@ -46,13 +56,44 @@ class KeepAliveService : Service() {
         private var instance: KeepAliveService? = null
         private var retainedEngine: FlutterEngine? = null
 
-        /// Must be called while the app is in the foreground (Android 12+).
-        fun start(context: Context, channelName: String, title: String, text: String, exitLabel: String): Boolean {
-            val intent = Intent(context, KeepAliveService::class.java)
-                .putExtra(EXTRA_CHANNEL_NAME, channelName)
-                .putExtra(EXTRA_TITLE, title)
-                .putExtra(EXTRA_TEXT, text)
-                .putExtra(EXTRA_EXIT_LABEL, exitLabel)
+        /// Whether Dart already listens to share intents in the retained engine.
+        var retainedShareIntentReady = false
+            private set
+
+        private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+        /// Starts the service, or updates the notification if it is already running.
+        /// Unless it is running, the app must be in the foreground (Android 12+).
+        fun start(
+            context: Context,
+            channelName: String,
+            title: String,
+            text: String,
+            exitLabel: String,
+            startOnBoot: Boolean,
+        ): Boolean {
+            prefs(context).edit()
+                .putString(KEY_CHANNEL_NAME, channelName)
+                .putString(KEY_TITLE, title)
+                .putString(KEY_TEXT, text)
+                .putString(KEY_EXIT_LABEL, exitLabel)
+                .putBoolean(KEY_START_ON_BOOT, startOnBoot)
+                .apply()
+
+            val service = instance ?: return startService(context, Intent(context, KeepAliveService::class.java))
+            service.enterForeground()
+            service.pauseEngineWithoutActivity()
+            return true
+        }
+
+        /// Starts the service together with a new engine. Only allowed in special cases like on boot.
+        fun startWithoutActivity(context: Context) {
+            startService(context, Intent(context, KeepAliveService::class.java).setAction(ACTION_START_ENGINE))
+        }
+
+        fun isStartOnBoot(context: Context): Boolean = prefs(context).getBoolean(KEY_START_ON_BOOT, false)
+
+        private fun startService(context: Context, intent: Intent): Boolean {
             return try {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     context.startForegroundService(intent)
@@ -66,13 +107,31 @@ class KeepAliveService : Service() {
             }
         }
 
+        /// Called when the user turns the feature off.
         fun stop(context: Context) {
+            prefs(context).edit().putBoolean(KEY_START_ON_BOOT, false).apply()
             context.stopService(Intent(context, KeepAliveService::class.java))
         }
 
         /// Keeps the engine running without an activity.
-        fun retainEngine(engine: FlutterEngine) {
+        fun retainEngine(context: Context, engine: FlutterEngine, shareIntentReady: Boolean) {
             retainedEngine = engine
+            retainedShareIntentReady = shareIntentReady
+
+            val handler = BackgroundMethodHandler(context.applicationContext)
+            MethodChannel(engine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
+                when (call.method) {
+                    // BootReceiver already checked it. Dart would otherwise wait for a dialog nobody can see.
+                    "requestLocalNetworkPermission" -> result.success(true)
+
+                    "shareIntentReady" -> {
+                        retainedShareIntentReady = true
+                        result.success(null)
+                    }
+
+                    else -> handler.onMethodCall(call, result)
+                }
+            }
         }
 
         /// Returns the engine that outlived the previous activity, if any.
@@ -108,23 +167,52 @@ class KeepAliveService : Service() {
             return START_NOT_STICKY
         }
 
-        try {
-            val notification = createNotification(intent)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
-            } else {
-                startForeground(NOTIFICATION_ID, notification)
-            }
+        if (enterForeground()) {
             instance = this
             isRunning = true
-        } catch (e: Exception) {
-            Log.w(TAG, "Could not enter the foreground", e)
+            if (intent.action == ACTION_START_ENGINE && retainedEngine == null && !MainActivity.exists) {
+                startEngine()
+            }
+        } else {
             stopSelf()
         }
 
         // Not sticky: after the process was killed, Android would only bring back the notification
         // but not the Flutter engine, claiming that LocalSend is reachable when it is not.
         return START_NOT_STICKY
+    }
+
+    private fun enterForeground(): Boolean {
+        return try {
+            val notification = createNotification()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
+            true
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not enter the foreground", e)
+            false
+        }
+    }
+
+    /// Runs the app without a UI. [MainActivity] takes over the engine once the user opens the app.
+    private fun startEngine() {
+        try {
+            val engine = FlutterEngine(applicationContext)
+            retainEngine(this, engine, shareIntentReady = false)
+            engine.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault())
+        } catch (e: Exception) {
+            Log.e(TAG, "Could not start the Flutter engine", e)
+            stopSelf()
+        }
+    }
+
+    /// Dart calls [start] once the server is up. The UI had to be built once to get there,
+    /// but from now on it must not draw frames (e.g. animations) that nobody can see.
+    private fun pauseEngineWithoutActivity() {
+        retainedEngine?.lifecycleChannel?.appIsPaused()
     }
 
     override fun onDestroy() {
@@ -141,11 +229,12 @@ class KeepAliveService : Service() {
         super.onDestroy()
     }
 
-    private fun createNotification(intent: Intent): Notification {
+    private fun createNotification(): Notification {
+        val prefs = prefs(this)
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                intent.getStringExtra(EXTRA_CHANNEL_NAME) ?: "LocalSend",
+                prefs.getString(KEY_CHANNEL_NAME, "LocalSend"),
                 NotificationManager.IMPORTANCE_LOW,
             )
             channel.setShowBadge(false)
@@ -164,14 +253,14 @@ class KeepAliveService : Service() {
         @Suppress("DEPRECATION")
         val exitAction = Notification.Action.Builder(
             0,
-            intent.getStringExtra(EXTRA_EXIT_LABEL),
+            prefs.getString(KEY_EXIT_LABEL, "Exit"),
             PendingIntent.getService(this, 0, exitIntent, pendingFlags),
         ).build()
 
         builder
             .setSmallIcon(R.mipmap.ic_launcher_quicktile_foreground)
-            .setContentTitle(intent.getStringExtra(EXTRA_TITLE))
-            .setContentText(intent.getStringExtra(EXTRA_TEXT))
+            .setContentTitle(prefs.getString(KEY_TITLE, "LocalSend"))
+            .setContentText(prefs.getString(KEY_TEXT, ""))
             .setContentIntent(PendingIntent.getActivity(this, 0, openIntent, pendingFlags))
             .setCategory(Notification.CATEGORY_SERVICE)
             .setOngoing(true)

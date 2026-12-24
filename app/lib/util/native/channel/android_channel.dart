@@ -89,6 +89,7 @@ Future<void> startKeepAliveAndroid({
   required String title,
   required String text,
   required String exitLabel,
+  required bool startOnBoot,
 }) async {
   try {
     final started = await _methodChannel.invokeMethod<bool>('startKeepAlive', {
@@ -96,6 +97,7 @@ Future<void> startKeepAliveAndroid({
       'title': title,
       'text': text,
       'exitLabel': exitLabel,
+      'startOnBoot': startOnBoot,
     });
     if (started != true) {
       _logger.warning('The keep alive service was not started');

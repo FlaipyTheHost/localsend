@@ -114,7 +114,10 @@
       "showInContextMenu": "LocalSend weergeven in contextmenu",
       "softwareRendering": "Softwarematige weergave",
       "softwareRenderingDescription": "Gebruik dit als het venster leeg blijft, haperingen vertoont of bij het opstarten sluit. Wordt na een herstart toegepast.",
-      "animations": "Animaties"
+      "animations": "Animaties",
+      "runInBackground": "Op de achtergrond actief houden",
+      "runInBackgroundNotification": "Actief op de achtergrond",
+      "startOnBoot": "Starten bij het inschakelen van het apparaat"
     },
     "receive": {
       "title": "Ontvangen",

@@ -114,7 +114,10 @@
       "showInContextMenu": "कन्टेक्स्ट मेनुमा LocalSend देखाउनुहोस्",
       "softwareRendering": "सफ्टवेयर रेन्डरिङ",
       "softwareRenderingDescription": "विन्डो खाली रहेमा, गडबड भएमा वा सुरु हुँदा बन्द भएमा प्रयोग गर्नुहोस्। पुनः सुरु गरेपछि लागू हुन्छ।",
-      "animations": "एनिमेसनहरू"
+      "animations": "एनिमेसनहरू",
+      "runInBackground": "पृष्ठभूमिमा चलिरहन दिनुहोस्",
+      "runInBackgroundNotification": "पृष्ठभूमिमा चलिरहेको छ",
+      "startOnBoot": "डिभाइस खुल्दा सुरु गर्नुहोस्"
     },
     "receive": {
       "title": "प्राप्त गर्नुहोस्",

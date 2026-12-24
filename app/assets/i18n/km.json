@@ -114,7 +114,10 @@
       "showInContextMenu": "បង្ហាញ LocalSend in នៅលើរបារម៉ឺនុយ",
       "softwareRendering": "ការបង្ហាញតាមសូហ្វវែរ",
       "softwareRenderingDescription": "ប្រើប្រសិនបើផ្ទាំងវីនដូនៅទទេ មានបញ្ហាបង្ហាញ ឬបិទនៅពេលចាប់ផ្តើម។ មានប្រសិទ្ធភាពបន្ទាប់ពីចាប់ផ្តើមឡើងវិញ។",
-      "animations": "ចលនារស់រវើក"
+      "animations": "ចលនារស់រវើក",
+      "runInBackground": "បន្តដំណើរការក្នុងផ្ទៃខាងក្រោយ",
+      "runInBackgroundNotification": "កំពុងដំណើរការក្នុងផ្ទៃខាងក្រោយ",
+      "startOnBoot": "ចាប់ផ្តើមនៅពេលបើកឧបករណ៍"
     },
     "receive": {
       "title": "ការទទួល",

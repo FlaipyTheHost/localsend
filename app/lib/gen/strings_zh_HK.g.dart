@@ -886,6 +886,12 @@ class Translations$settingsTab$general$zh_HK extends Translations$settingsTab$ge
   String get softwareRenderingDescription => '如果視窗一直空白、顯示唔正常或者一開就閂咗，就開呢個選項。重新啟動之後先生效。';
   @override
   String get animations => '動畫';
+  @override
+  String get runInBackground => '保持在背景執行';
+  @override
+  String get runInBackgroundNotification => '正在背景執行';
+  @override
+  String get startOnBoot => '開機時啟動';
 }
 
 // Path: settingsTab.receive

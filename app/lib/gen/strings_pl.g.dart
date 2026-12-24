@@ -885,6 +885,12 @@ class _Translations$settingsTab$general$pl extends Translations$settingsTab$gene
       'Użyj, jeśli okno pozostaje puste, wyświetla się błędnie lub zamyka się przy starcie. Zmiana zadziała po ponownym uruchomieniu.';
   @override
   String get animations => 'Animacje';
+  @override
+  String get runInBackground => 'Działaj w tle';
+  @override
+  String get runInBackgroundNotification => 'Działa w tle';
+  @override
+  String get startOnBoot => 'Uruchamiaj po włączeniu urządzenia';
 }
 
 // Path: settingsTab.receive

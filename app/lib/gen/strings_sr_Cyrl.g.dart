@@ -975,6 +975,12 @@ class _Translations$settingsTab$general$sr_Cyrl extends Translations$settingsTab
       'Користите ако прозор остаје празан, има грешке у приказу или се затвара при покретању. Примењује се након рестартовања.';
   @override
   String get animations => 'Анимације';
+  @override
+  String get runInBackground => 'Настави рад у позадини';
+  @override
+  String get runInBackgroundNotification => 'Ради у позадини';
+  @override
+  String get startOnBoot => 'Покрени при укључивању уређаја';
 }
 
 // Path: settingsTab.receive

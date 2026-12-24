@@ -114,7 +114,10 @@
       "showInContextMenu": "कॉन्टेक्स्ट मेनू में LocalSend दिखाएं",
       "softwareRendering": "सॉफ़्टवेयर रेंडरिंग",
       "softwareRenderingDescription": "यदि विंडो खाली रहती है, गड़बड़ होती है या शुरू होते ही बंद हो जाती है तो उपयोग करें। पुनः प्रारंभ के बाद लागू होगा।",
-      "animations": "एनिमेशन"
+      "animations": "एनिमेशन",
+      "runInBackground": "बैकग्राउंड में चालू रखें",
+      "runInBackgroundNotification": "बैकग्राउंड में चल रहा है",
+      "startOnBoot": "डिवाइस चालू होने पर शुरू करें"
     },
     "receive": {
       "title": "प्राप्त करें",

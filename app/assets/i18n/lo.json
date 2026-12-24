@@ -114,7 +114,10 @@
       "showInContextMenu": "ສະແດງ LocalSend ໃນເມນູຄລິກຂວາ",
       "softwareRendering": "ສະແດງຜົນດ້ວຍຊອບແວ",
       "softwareRenderingDescription": "ໃຊ້ເມື່ອໜ້າຕ່າງວ່າງເປົ່າ, ສະແດງຜົນຜິດປົກກະຕິ ຫຼື ປິດເອງເມື່ອເລີ່ມ. ມີຜົນຫຼັງຈາກເລີ່ມໃໝ່.",
-      "animations": "ອະນິເມຊັນ"
+      "animations": "ອະນິເມຊັນ",
+      "runInBackground": "ໃຫ້ເຮັດວຽກຢູ່ພື້ນຫຼັງຕໍ່ໄປ",
+      "runInBackgroundNotification": "ກຳລັງເຮັດວຽກຢູ່ພື້ນຫຼັງ",
+      "startOnBoot": "ເລີ່ມເມື່ອເປີດອຸປະກອນ"
     },
     "receive": {
       "title": "ຮັບ",

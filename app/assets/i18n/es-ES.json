@@ -114,7 +114,10 @@
       "showInContextMenu": "Mostrar LocalSend en el menú contextual",
       "softwareRendering": "Renderizado por software",
       "softwareRenderingDescription": "Úsalo si la ventana se queda en blanco, presenta errores gráficos o se cierra al iniciar. Se aplica tras reiniciar.",
-      "animations": "Animaciones"
+      "animations": "Animaciones",
+      "runInBackground": "Mantener en segundo plano",
+      "runInBackgroundNotification": "Ejecutándose en segundo plano",
+      "startOnBoot": "Iniciar al encender el dispositivo"
     },
     "receive": {
       "title": "Recibir",

@@ -881,6 +881,12 @@ class _Translations$settingsTab$general$ko extends Translations$settingsTab$gene
   String get softwareRenderingDescription => '창이 빈 화면으로 남거나, 깨지거나, 시작 시 닫히는 경우 사용하세요. 재시작 후 적용됩니다.';
   @override
   String get animations => '애니메이션';
+  @override
+  String get runInBackground => '백그라운드에서 계속 실행';
+  @override
+  String get runInBackgroundNotification => '백그라운드에서 실행 중';
+  @override
+  String get startOnBoot => '기기 시작 시 실행';
 }
 
 // Path: settingsTab.receive

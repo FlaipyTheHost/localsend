@@ -114,7 +114,10 @@
       "showInContextMenu": "Näita LocalSendi kontekstimenüüs",
       "softwareRendering": "Tarkvaraline renderdamine",
       "softwareRenderingDescription": "Kasuta, kui aken jääb tühjaks, vilgub või sulgub käivitamisel. Jõustub pärast uuesti käivitamist.",
-      "animations": "Animatsioonid"
+      "animations": "Animatsioonid",
+      "runInBackground": "Hoia taustal töös",
+      "runInBackgroundNotification": "Töötab taustal",
+      "startOnBoot": "Käivita seadme sisselülitamisel"
     },
     "receive": {
       "title": "Vastuvõtmine",

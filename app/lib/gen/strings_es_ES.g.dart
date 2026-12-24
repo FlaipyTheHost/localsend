@@ -890,6 +890,12 @@ class _Translations$settingsTab$general$es_ES extends Translations$settingsTab$g
       'Úsalo si la ventana se queda en blanco, presenta errores gráficos o se cierra al iniciar. Se aplica tras reiniciar.';
   @override
   String get animations => 'Animaciones';
+  @override
+  String get runInBackground => 'Mantener en segundo plano';
+  @override
+  String get runInBackgroundNotification => 'Ejecutándose en segundo plano';
+  @override
+  String get startOnBoot => 'Iniciar al encender el dispositivo';
 }
 
 // Path: settingsTab.receive

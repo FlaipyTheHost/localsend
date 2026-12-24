@@ -114,7 +114,10 @@
       "showInContextMenu": "喺檔案功能表嘅「傳送到」項目顯示 LocalSend",
       "softwareRendering": "軟件渲染",
       "softwareRenderingDescription": "如果視窗一直空白、顯示唔正常或者一開就閂咗，就開呢個選項。重新啟動之後先生效。",
-      "animations": "動畫"
+      "animations": "動畫",
+      "runInBackground": "保持在背景執行",
+      "runInBackgroundNotification": "正在背景執行",
+      "startOnBoot": "開機時啟動"
     },
     "receive": {
       "title": "接收",

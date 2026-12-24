@@ -977,6 +977,12 @@ class _Translations$settingsTab$general$fil_PH extends Translations$settingsTab$
       'Gamitin kung nananatiling blangko, nagloloko, o nagsasara ang window pagbukas. Magkakabisa pagkatapos mag-restart.';
   @override
   String get animations => 'Animations';
+  @override
+  String get runInBackground => 'Panatilihing tumatakbo sa background';
+  @override
+  String get runInBackgroundNotification => 'Tumatakbo sa background';
+  @override
+  String get startOnBoot => 'Magsimula kapag binuksan ang device';
 }
 
 // Path: settingsTab.receive
