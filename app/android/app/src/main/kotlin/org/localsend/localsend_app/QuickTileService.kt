@@ -6,31 +6,70 @@ import android.app.PendingIntent
 import android.content.Intent
 import android.graphics.drawable.Icon
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.util.Log
 import androidx.annotation.RequiresApi
 
+/// How long to wait until the service has started or stopped.
+private const val SWITCH_DURATION_MS = 1500L
+
 /**
- * Service used to launch the app as a quick tile from the top/status bar
+ * Quick tile that turns the background service on or off, i.e. whether this device can be found.
+ * It only launches the app if the user has turned off the background service in the settings.
+ *
+ * Runs in its own process, so it survives that [KeepAliveService] ends the process of the app.
  * @see https://dev.to/djsmk123/fluttercreate-custom-quick-title-android-only-3ehp
  * @see https://github.com/ProtonVPN/android-app/blob/2290b3c6b8b5ded339d69ec7c12e15acbb4b4b3d/app/src/main/java/com/protonvpn/android/components/QuickTileService.kt#L171
  */
 @RequiresApi(Build.VERSION_CODES.N)
 class QuickTileService : TileService() {
+    private val handler = Handler(Looper.getMainLooper())
+    private var switching = false
+
     override fun onClick() {
         super.onClick()
 
-        launchApp()
-    }
+        if (switching) {
+            return
+        }
 
+        // On Android 17+, the app has to request the local network permission first.
+        if (!KeepAliveService.isEnabled(this) || !hasLocalNetworkPermission(this)) {
+            launchApp()
+            return
+        }
+
+        val turnOn = !KeepAliveService.isRunningInAnyProcess(this)
+        if (turnOn) {
+            // Android allows this from the background because the user clicked on the tile.
+            if (!KeepAliveService.startWithoutActivity(this)) {
+                launchApp()
+                return
+            }
+        } else {
+            KeepAliveService.exit(this)
+        }
+
+        switching = true
+        updateTile(active = turnOn)
+        handler.postDelayed({
+            switching = false
+            updateTile(active = KeepAliveService.isRunningInAnyProcess(this))
+        }, SWITCH_DURATION_MS)
+    }
 
 
     override fun onStartListening() {
         super.onStartListening()
-        setupIcon()
+        if (!switching) {
+            updateTile(active = KeepAliveService.isRunningInAnyProcess(this))
+        }
     }
 
-    private fun setupIcon() {
+    private fun updateTile(active: Boolean) {
         // The tile is only available between `onStartListening` and
         // `onStopListening`, so we ensure the tile is available
         if (qsTile == null) {
@@ -40,6 +79,7 @@ class QuickTileService : TileService() {
         qsTile.icon =
             Icon.createWithResource(this, R.mipmap.ic_launcher_quicktile_foreground)
         qsTile.label = packageManager.getApplicationLabel(application.applicationInfo)
+        qsTile.state = if (active) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         qsTile.updateTile()
     }
 

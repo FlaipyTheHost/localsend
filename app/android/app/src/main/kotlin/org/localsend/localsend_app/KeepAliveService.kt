@@ -1,5 +1,6 @@
 package org.localsend.localsend_app
 
+import android.app.ActivityManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -10,12 +11,17 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.os.PowerManager
+import android.os.Process
 import android.util.Log
+import com.pravera.flutter_foreground_task.service.ForegroundServiceManager
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 
 private const val TAG = "KeepAliveService"
 private const val CHANNEL_ID = "localsend_keep_alive"
@@ -33,6 +39,13 @@ private const val KEY_TITLE = "title"
 private const val KEY_TEXT = "text"
 private const val KEY_EXIT_LABEL = "exitLabel"
 private const val KEY_START_ON_BOOT = "startOnBoot"
+
+/// Exists while the user has the feature turned on. A file, because [QuickTileService] runs in another
+/// process, where cached shared preferences would become outdated.
+private const val ENABLED_MARKER = "keep_alive_enabled"
+
+/// Gives Dart and Android a moment to clean up before the process ends.
+private const val EXIT_DELAY_MS = 300L
 
 /// Upper bound in case a transfer is never reported as finished.
 private const val LOCK_TIMEOUT_MS = 6 * 60 * 60 * 1000L
@@ -60,6 +73,30 @@ class KeepAliveService : Service() {
         var retainedShareIntentReady = false
             private set
 
+        /// Whether the user has the feature turned on. Works in every process.
+        fun isEnabled(context: Context): Boolean = enabledMarker(context).exists()
+
+        /// Like [isRunning], but works in every process.
+        @Suppress("DEPRECATION") // Still returns the services of the own app.
+        fun isRunningInAnyProcess(context: Context): Boolean {
+            val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+            return activityManager.getRunningServices(Int.MAX_VALUE)
+                .any { it.service.className == KeepAliveService::class.java.name && it.foreground }
+        }
+
+        /// Quits the whole app. The service must be running.
+        fun exit(context: Context) {
+            try {
+                context.startService(exitIntent(context))
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not exit", e)
+            }
+        }
+
+        private fun exitIntent(context: Context) = Intent(context, KeepAliveService::class.java).setAction(ACTION_EXIT)
+
+        private fun enabledMarker(context: Context) = File(context.noBackupFilesDir, ENABLED_MARKER)
+
         private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
         /// Starts the service, or updates the notification if it is already running.
@@ -80,15 +117,22 @@ class KeepAliveService : Service() {
                 .putBoolean(KEY_START_ON_BOOT, startOnBoot)
                 .apply()
 
+            try {
+                enabledMarker(context).createNewFile()
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not mark the service as enabled", e)
+            }
+
             val service = instance ?: return startService(context, Intent(context, KeepAliveService::class.java))
             service.enterForeground()
             service.pauseEngineWithoutActivity()
             return true
         }
 
-        /// Starts the service together with a new engine. Only allowed in special cases like on boot.
-        fun startWithoutActivity(context: Context) {
-            startService(context, Intent(context, KeepAliveService::class.java).setAction(ACTION_START_ENGINE))
+        /// Starts the service together with a new engine. Only allowed in special cases like on boot
+        /// or when the user clicks on a quick tile.
+        fun startWithoutActivity(context: Context): Boolean {
+            return startService(context, Intent(context, KeepAliveService::class.java).setAction(ACTION_START_ENGINE))
         }
 
         fun isStartOnBoot(context: Context): Boolean = prefs(context).getBoolean(KEY_START_ON_BOOT, false)
@@ -110,6 +154,7 @@ class KeepAliveService : Service() {
         /// Called when the user turns the feature off.
         fun stop(context: Context) {
             prefs(context).edit().putBoolean(KEY_START_ON_BOOT, false).apply()
+            enabledMarker(context).delete()
             context.stopService(Intent(context, KeepAliveService::class.java))
         }
 
@@ -163,7 +208,12 @@ class KeepAliveService : Service() {
             // Cleared first, so that the activity does not hand over its engine.
             isRunning = false
             MainActivity.finishCurrent()
+            stopTransferService()
             stopSelf()
+
+            // The Rust server and the discovery run on native threads that can outlive the Flutter engine.
+            // Only the end of the process guarantees that the device is not reachable anymore.
+            Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, EXIT_DELAY_MS)
             return START_NOT_STICKY
         }
 
@@ -180,6 +230,16 @@ class KeepAliveService : Service() {
         // Not sticky: after the process was killed, Android would only bring back the notification
         // but not the Flutter engine, claiming that LocalSend is reachable when it is not.
         return START_NOT_STICKY
+    }
+
+    /// Properly stops the service of flutter_foreground_task, if a transfer is running.
+    /// Otherwise, Android would bring its notification back after the process ended.
+    private fun stopTransferService() {
+        try {
+            ForegroundServiceManager().stop(applicationContext)
+        } catch (e: Exception) {
+            Log.d(TAG, "No transfer service to stop: $e")
+        }
     }
 
     private fun enterForeground(): Boolean {
@@ -247,14 +307,13 @@ class KeepAliveService : Service() {
 
         val openIntent = packageManager.getLaunchIntentForPackage(packageName)
             ?: Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        val exitIntent = Intent(this, KeepAliveService::class.java).setAction(ACTION_EXIT)
         val pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
 
         @Suppress("DEPRECATION")
         val exitAction = Notification.Action.Builder(
             0,
             prefs.getString(KEY_EXIT_LABEL, "Exit"),
-            PendingIntent.getService(this, 0, exitIntent, pendingFlags),
+            PendingIntent.getService(this, 0, exitIntent(this), pendingFlags),
         ).build()
 
         builder
