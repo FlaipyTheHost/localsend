@@ -166,7 +166,7 @@ class SettingsTab extends StatelessWidget {
                     onChanged: (b) async {
                       await ref.notifier(settingsProvider).setRunInBackground(b);
                       if (b) {
-                        await startKeepAlive(startOnBoot: vm.settings.startOnBoot);
+                        await startKeepAlive(startOnBoot: vm.settings.startOnBoot, serverRunning: ref.read(serverProvider) != null);
                       } else {
                         await stopKeepAlive();
                       }
@@ -178,7 +178,7 @@ class SettingsTab extends StatelessWidget {
                     value: vm.settings.startOnBoot,
                     onChanged: (b) async {
                       await ref.notifier(settingsProvider).setStartOnBoot(b);
-                      await startKeepAlive(startOnBoot: b);
+                      await startKeepAlive(startOnBoot: b, serverRunning: ref.read(serverProvider) != null);
                     },
                   ),
                 _BooleanEntry(

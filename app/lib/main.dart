@@ -30,6 +30,7 @@ Future<void> main(List<String> args) async {
   final RefenaContainer container;
   try {
     container = await preInit(args);
+    await startWithoutUi(container);
   } catch (e, stackTrace) {
     showInitErrorApp(
       error: e,

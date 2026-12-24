@@ -211,6 +211,33 @@ Future<RefenaContainer> preInit(List<String> args) async {
   return container;
 }
 
+Future<void> _startKeepAliveFromSettings(Ref ref) async {
+  await startKeepAlive(
+    startOnBoot: ref.read(settingsProvider).startOnBoot,
+    serverRunning: ref.read(serverProvider) != null,
+  );
+}
+
+/// Starts everything needed to receive files if the app was started without a UI (Android only).
+/// In this case, the home page and therefore [postInit] may not run until the user opens the app.
+/// Everything that is already running is skipped by [postInit] later.
+Future<void> startWithoutUi(Ref ref) async {
+  if (!checkPlatform([TargetPlatform.android]) || await hasActivityAndroid()) {
+    return;
+  }
+
+  _logger.info('Started without a UI. Starting the server directly.');
+
+  try {
+    await ref.notifier(serverProvider).startServerFromSettings().timeout(const Duration(seconds: 10));
+  } catch (e) {
+    _logger.severe('Starting the server without a UI failed', e);
+  }
+
+  unawaited(_startKeepAliveFromSettings(ref));
+  unawaited(ref.redux(nearbyDevicesProvider).dispatchAsync(StartDiscoveryListener()));
+}
+
 /// Android only. The refresh rate belongs to the activity, so it must be set for every new one.
 Future<void> setHighRefreshRate(Ref ref) async {
   // On some TVs, requesting a high refresh rate can trigger HDMI resync and blank the display when entering or leaving the app.
@@ -255,8 +282,11 @@ Future<void> postInit(BuildContext context, Ref ref, bool appStart) async {
   }
 
   if (ref.read(settingsProvider).runInBackground) {
-    unawaited(startKeepAlive(startOnBoot: ref.read(settingsProvider).startOnBoot));
+    unawaited(_startKeepAliveFromSettings(ref));
   }
+
+  // A file request may have arrived before there was a UI to show it.
+  ref.notifier(serverProvider).showPendingRequest();
 
   try {
     ref.redux(nearbyDevicesProvider).dispatchAsync(StartDiscoveryListener()); // ignore: unawaited_futures

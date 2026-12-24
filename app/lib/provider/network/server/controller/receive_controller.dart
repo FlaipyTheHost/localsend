@@ -35,6 +35,7 @@ import 'package:localsend_isolates/util/rust.dart';
 import 'package:localsend_isolates/util/transfer_notification.dart';
 import 'package:logging/logging.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:refena_flutter/addons.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:routerino/routerino.dart';
 import 'package:uuid/uuid.dart';
@@ -49,6 +50,18 @@ class ReceiveController {
   final ServerUtils server;
 
   ReceiveController(this.server);
+
+  /// Shows a request that arrived while there was no UI.
+  void Function()? _pendingRequest;
+
+  /// False if the app runs in the background and has not been opened yet (Android).
+  bool get _hasUi => server.ref.read(navigationProvider).key.currentContext != null;
+
+  void showPendingRequest() {
+    final pendingRequest = _pendingRequest;
+    _pendingRequest = null;
+    pendingRequest?.call();
+  }
 
   /// A device registered itself on this server.
   Future<void> onRegister(HttpServerRegisterEvent event) async {
@@ -141,14 +154,16 @@ class ReceiveController {
 
     if (quickSave) {
       // Push before accepting: the permission request in [acceptFileRequest] may block for a while.
-      // ignore: use_build_context_synchronously, unawaited_futures
-      Routerino.context.pushImmediately(
-        () => ProgressPage(
-          showAppBar: false,
-          closeSessionOnClose: true,
-          sessionId: sessionId,
-        ),
-      );
+      if (_hasUi) {
+        // ignore: use_build_context_synchronously, unawaited_futures
+        Routerino.context.pushImmediately(
+          () => ProgressPage(
+            showAppBar: false,
+            closeSessionOnClose: true,
+            sessionId: sessionId,
+          ),
+        );
+      }
 
       // accept all files
       await acceptFileRequest({
@@ -230,6 +245,17 @@ class ReceiveController {
     });
 
     server.ref.notifier(selectedReceivingFilesProvider).setFiles(files.values.toList());
+
+    if (!_hasUi) {
+      _pendingRequest = () {
+        final session = server.getStateOrNull()?.session;
+        if (session?.sessionId == sessionId && session?.status == SessionStatus.waiting) {
+          // ignore: discarded_futures
+          Routerino.context.push(() => ReceivePage(receiveProvider));
+        }
+      };
+      return;
+    }
 
     // ignore: use_build_context_synchronously, unawaited_futures
     Routerino.context.push(() => ReceivePage(receiveProvider));
@@ -427,6 +453,10 @@ class ReceiveController {
         Future.delayed(Duration.zero, () {
           closeSession();
           _logger.info('Closing session');
+
+          if (!_hasUi) {
+            return;
+          }
 
           // ignore: use_build_context_synchronously, discarded_futures
           Routerino.context.pushRootImmediately(() => const HomePage(initialTab: HomeTab.receive, appStart: false));
@@ -704,7 +734,9 @@ void _cancelBySender(ServerUtils server) {
   if (receiveSession.status == SessionStatus.waiting) {
     // received cancel during accept/decline
     // pop just in case if user is in [ReceiveOptionsPage]
-    Routerino.context.popUntil(ReceivePage);
+    if (server.ref.read(navigationProvider).key.currentContext != null) {
+      Routerino.context.popUntil(ReceivePage);
+    }
   }
 
   server.setState(

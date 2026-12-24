@@ -52,6 +52,7 @@ class BackgroundMethodHandler(private val context: Context) : MethodChannel.Meth
                         text = call.argument<String>("text")!!,
                         exitLabel = call.argument<String>("exitLabel")!!,
                         startOnBoot = call.argument<Boolean>("startOnBoot") == true,
+                        serverRunning = call.argument<Boolean>("serverRunning") == true,
                     )
                 )
             }

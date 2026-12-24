@@ -254,6 +254,11 @@ class ServerService extends Notifier<ServerState?> {
     await _receiveController.acceptFileRequest(fileNameMap);
   }
 
+  /// Shows the file request that arrived while there was no UI, if it is still waiting for an answer.
+  void showPendingRequest() {
+    _receiveController.showPendingRequest();
+  }
+
   void declineFileRequest() {
     _receiveController.declineFileRequest();
   }

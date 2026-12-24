@@ -166,6 +166,8 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 }
 
+                "hasActivity" -> result.success(true)
+
                 "requestLocalNetworkPermission" -> {
                     if (hasLocalNetworkPermission(this)) {
                         result.success(true)

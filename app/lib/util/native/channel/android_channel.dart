@@ -90,6 +90,7 @@ Future<void> startKeepAliveAndroid({
   required String text,
   required String exitLabel,
   required bool startOnBoot,
+  required bool serverRunning,
 }) async {
   try {
     final started = await _methodChannel.invokeMethod<bool>('startKeepAlive', {
@@ -98,12 +99,23 @@ Future<void> startKeepAliveAndroid({
       'text': text,
       'exitLabel': exitLabel,
       'startOnBoot': startOnBoot,
+      'serverRunning': serverRunning,
     });
     if (started != true) {
       _logger.warning('The keep alive service was not started');
     }
   } catch (e) {
     _logger.warning('Could not start the keep alive service', e);
+  }
+}
+
+/// Returns false if the app was started in the background without a UI, e.g. after a reboot.
+Future<bool> hasActivityAndroid() async {
+  try {
+    return await _methodChannel.invokeMethod<bool>('hasActivity') ?? true;
+  } catch (e) {
+    _logger.warning('Could not check for an activity', e);
+    return true;
   }
 }
 

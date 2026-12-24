@@ -20,6 +20,7 @@ import android.util.Log
 import com.pravera.flutter_foreground_task.service.ForegroundServiceManager
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
+import io.flutter.embedding.engine.renderer.FlutterRenderer
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 
@@ -43,6 +44,12 @@ private const val KEY_START_ON_BOOT = "startOnBoot"
 /// Exists while the user has the feature turned on. A file, because [QuickTileService] runs in another
 /// process, where cached shared preferences would become outdated.
 private const val ENABLED_MARKER = "keep_alive_enabled"
+
+/// Exists while the server is known to be running, for [QuickTileService] as well.
+private const val READY_MARKER = "keep_alive_ready"
+
+/// When to stop drawing frames without an activity, in case the UI never reports that it is ready.
+private const val PAUSE_TIMEOUT_MS = 15_000L
 
 /// Gives Dart and Android a moment to clean up before the process ends.
 private const val EXIT_DELAY_MS = 300L
@@ -97,6 +104,12 @@ class KeepAliveService : Service() {
 
         private fun enabledMarker(context: Context) = File(context.noBackupFilesDir, ENABLED_MARKER)
 
+        private fun readyMarker(context: Context) = File(context.noBackupFilesDir, READY_MARKER)
+
+        /// Whether the server has confirmed that it is running. Works in every process.
+        /// Only meaningful while the service is running.
+        fun isReady(context: Context): Boolean = readyMarker(context).exists()
+
         private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
         /// Starts the service, or updates the notification if it is already running.
@@ -108,6 +121,7 @@ class KeepAliveService : Service() {
             text: String,
             exitLabel: String,
             startOnBoot: Boolean,
+            serverRunning: Boolean,
         ): Boolean {
             prefs(context).edit()
                 .putString(KEY_CHANNEL_NAME, channelName)
@@ -119,13 +133,13 @@ class KeepAliveService : Service() {
 
             try {
                 enabledMarker(context).createNewFile()
+                if (serverRunning) readyMarker(context).createNewFile() else readyMarker(context).delete()
             } catch (e: Exception) {
-                Log.w(TAG, "Could not mark the service as enabled", e)
+                Log.w(TAG, "Could not store the state", e)
             }
 
             val service = instance ?: return startService(context, Intent(context, KeepAliveService::class.java))
             service.enterForeground()
-            service.pauseEngineWithoutActivity()
             return true
         }
 
@@ -169,14 +183,23 @@ class KeepAliveService : Service() {
                     // BootReceiver already checked it. Dart would otherwise wait for a dialog nobody can see.
                     "requestLocalNetworkPermission" -> result.success(true)
 
+                    "hasActivity" -> result.success(false)
+
                     "shareIntentReady" -> {
+                        // The UI has been built, which was the last thing that needed frames.
                         retainedShareIntentReady = true
+                        pauseEngineWithoutActivity()
                         result.success(null)
                     }
 
                     else -> handler.onMethodCall(call, result)
                 }
             }
+        }
+
+        /// Stops drawing frames (e.g. animations) that nobody can see.
+        private fun pauseEngineWithoutActivity() {
+            retainedEngine?.lifecycleChannel?.appIsPaused()
         }
 
         /// Returns the engine that outlived the previous activity, if any.
@@ -260,24 +283,36 @@ class KeepAliveService : Service() {
     /// Runs the app without a UI. [MainActivity] takes over the engine once the user opens the app.
     private fun startEngine() {
         try {
+            Log.i(TAG, "Starting without an activity")
+            readyMarker(this).delete()
             val engine = FlutterEngine(applicationContext)
             retainEngine(this, engine, shareIntentReady = false)
             engine.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault())
+
+            // Without a view, the screen has no size. Use the real one, so that the UI can be laid out.
+            val display = resources.displayMetrics
+            engine.renderer.setViewportMetrics(
+                FlutterRenderer.ViewportMetrics().apply {
+                    devicePixelRatio = display.density
+                    width = display.widthPixels
+                    height = display.heightPixels
+                    minWidth = width
+                    maxWidth = width
+                    minHeight = height
+                    maxHeight = height
+                }
+            )
+            Handler(Looper.getMainLooper()).postDelayed({ pauseEngineWithoutActivity() }, PAUSE_TIMEOUT_MS)
         } catch (e: Exception) {
             Log.e(TAG, "Could not start the Flutter engine", e)
             stopSelf()
         }
     }
 
-    /// Dart calls [start] once the server is up. The UI had to be built once to get there,
-    /// but from now on it must not draw frames (e.g. animations) that nobody can see.
-    private fun pauseEngineWithoutActivity() {
-        retainedEngine?.lifecycleChannel?.appIsPaused()
-    }
-
     override fun onDestroy() {
         isRunning = false
         instance = null
+        readyMarker(this).delete()
         releaseLocks()
 
         // Without an activity, nobody else can clean up the engine.

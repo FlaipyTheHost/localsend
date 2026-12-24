@@ -8,13 +8,15 @@ import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.util.Log
 import androidx.annotation.RequiresApi
 
-/// How long to wait until the service has started or stopped.
-private const val SWITCH_DURATION_MS = 1500L
+/// How long to wait until the server has started or stopped.
+private const val SWITCH_TIMEOUT_MS = 15_000L
+private const val POLL_INTERVAL_MS = 300L
 
 /**
  * Quick tile that turns the background service on or off, i.e. whether this device can be found.
@@ -27,12 +29,16 @@ private const val SWITCH_DURATION_MS = 1500L
 @RequiresApi(Build.VERSION_CODES.N)
 class QuickTileService : TileService() {
     private val handler = Handler(Looper.getMainLooper())
-    private var switching = false
+
+    /// The state the user is waiting for, or null.
+    private var target: Boolean? = null
+    private var deadline = 0L
+    private val poll = Runnable { refresh() }
 
     override fun onClick() {
         super.onClick()
 
-        if (switching) {
+        if (target != null) {
             return
         }
 
@@ -53,23 +59,50 @@ class QuickTileService : TileService() {
             KeepAliveService.exit(this)
         }
 
-        switching = true
-        updateTile(active = turnOn)
-        handler.postDelayed({
-            switching = false
-            updateTile(active = KeepAliveService.isRunningInAnyProcess(this))
-        }, SWITCH_DURATION_MS)
+        waitFor(turnOn)
     }
-
 
     override fun onStartListening() {
         super.onStartListening()
-        if (!switching) {
-            updateTile(active = KeepAliveService.isRunningInAnyProcess(this))
+        if (target == null && KeepAliveService.isRunningInAnyProcess(this) && !KeepAliveService.isReady(this)) {
+            // Still starting, e.g. after a reboot.
+            waitFor(true)
+        } else {
+            refresh()
         }
     }
 
-    private fun updateTile(active: Boolean) {
+    override fun onDestroy() {
+        handler.removeCallbacks(poll)
+        super.onDestroy()
+    }
+
+    private fun waitFor(active: Boolean) {
+        target = active
+        deadline = SystemClock.elapsedRealtime() + SWITCH_TIMEOUT_MS
+        refresh()
+    }
+
+    /// Shows whether the server is reachable, not only whether the service exists.
+    private fun refresh() {
+        handler.removeCallbacks(poll)
+        val running = KeepAliveService.isRunningInAnyProcess(this)
+        val reachable = running && KeepAliveService.isReady(this)
+        val done = when (target) {
+            null -> true
+            true -> reachable
+            false -> !running
+        }
+        if (done || SystemClock.elapsedRealtime() >= deadline) {
+            target = null
+            updateTile(if (reachable) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE)
+        } else {
+            updateTile(Tile.STATE_UNAVAILABLE)
+            handler.postDelayed(poll, POLL_INTERVAL_MS)
+        }
+    }
+
+    private fun updateTile(state: Int) {
         // The tile is only available between `onStartListening` and
         // `onStopListening`, so we ensure the tile is available
         if (qsTile == null) {
@@ -79,7 +112,7 @@ class QuickTileService : TileService() {
         qsTile.icon =
             Icon.createWithResource(this, R.mipmap.ic_launcher_quicktile_foreground)
         qsTile.label = packageManager.getApplicationLabel(application.applicationInfo)
-        qsTile.state = if (active) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+        qsTile.state = state
         qsTile.updateTile()
     }
 
